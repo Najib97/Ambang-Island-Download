@@ -137,19 +137,21 @@ header .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
 .kontrol { display: flex; justify-content: center; align-items: center; gap: 30px; }
 .kontrol svg { width: 22px; height: 22px; }
 .kontrol .main { width: 44px; height: 44px; border-radius: 50%; background: #ff8fab; color: #000; display: grid; place-items: center; }
-.kunci-baris { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 9px; }
-.gembok { display: grid; place-items: center; animation: gembok-masuk .5s var(--spring) .12s both; }
-.gembok svg { width: 19px; height: 19px; }
-.gembok .kait { transform-origin: 21px 15px; transition: transform .4s cubic-bezier(.3, 1.8, .5, 1); }
-.terbuka .gembok { animation: denyut .45s cubic-bezier(.3, 1.6, .5, 1); }
-.terbuka .gembok .kait { transform: translateY(-2.5px) rotate(-28deg); }
+.kunci-baris { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 10px; }
+.gembok { display: grid; place-items: center; animation: gembok-masuk .45s cubic-bezier(.2, .9, .3, 1) .12s both; }
+.gembok svg { width: 23px; height: 21px; overflow: visible; }
+.gembok .kait { transition: transform .42s cubic-bezier(.3, 1.45, .5, 1); }
+.gembok .kaki { opacity: 0; transition: opacity .1s .1s; }
+.terbuka .gembok { animation: denyut .45s cubic-bezier(.3, 1.4, .5, 1); }
+.terbuka .gembok .kait { transform: translate(5.4px, -2px); }
+.terbuka .gembok .kaki { opacity: 1; }
 .cas { display: flex; align-items: center; height: 34px; padding: 0 12px 0 14px; gap: 7px; }
 .cas .t { flex: 1; }
 .bat { position: relative; width: 25px; height: 12.5px; border: 1.2px solid rgba(255,255,255,.45); border-radius: 4px; padding: 1.5px; }
 .bat::after { content: ""; position: absolute; right: -4px; top: 3.5px; width: 2px; height: 4px; border-radius: 1px; background: rgba(255,255,255,.45); }
 .bat b { display: block; height: 100%; width: 0; border-radius: 2px; background: #5fe093; animation: isi .9s cubic-bezier(.2, .8, .3, 1) .15s forwards; }
-@keyframes gembok-masuk { from { transform: scale(0); opacity: 0; } }
-@keyframes denyut { 50% { transform: scale(1.14); } }
+@keyframes gembok-masuk { from { transform: scale(.7); opacity: 0; } }
+@keyframes denyut { 50% { transform: scale(1.06); } }
 @keyframes isi { to { width: 64%; } }
 .petunjuk { font-size: 15px; color: var(--muted); min-height: 24px; text-align: center; }
 .pilih { display: flex; flex-wrap: wrap; justify-content: center; border: 1px solid var(--rule); border-radius: 26px; padding: 4px; gap: 2px; background: var(--surface); max-width: 100%; }
@@ -280,7 +282,7 @@ footer a { color: var(--ink-2); }
 <section class="hero" aria-labelledby="judul">
   <div class="wrap">
     <div>
-      <p class="versi">Versi <b>0.4.4</b> · Android 10 ke atas · Gratis</p>
+      <p class="versi">Versi <b>0.4.5</b> · Android 10 ke atas · Gratis</p>
       <h1 id="judul">Lubang kamera yang ikut bekerja.</h1>
       <p class="lead">Panggilan, pesan yang bisa langsung dibalas, musik dengan lirik, dan kabar HP muncul di sekitar lubang kamera. Di HyperOS, Ambang Island memakai Hyper Island asli, jadi bilah status ikut bergeser.</p>
       <div class="cta">
@@ -434,7 +436,7 @@ footer a { color: var(--ink-2); }
 <section id="unduh" aria-labelledby="h-unduh">
   <div class="wrap">
     <div class="kepala">
-      <h2 id="h-unduh">Unduh Ambang Island 0.4.4</h2>
+      <h2 id="h-unduh">Unduh Ambang Island 0.4.5</h2>
       <p>Gratis, untuk Android 10 ke atas. Setelah terpasang, versi berikutnya cukup diperbarui dari dalam aplikasi.</p>
     </div>
     <div class="unduh">
@@ -469,9 +471,9 @@ footer a { color: var(--ink-2); }
 
 <section aria-labelledby="h-baru">
   <div class="wrap baru">
-    <h2 id="h-baru">Yang baru di 0.4.4</h2>
+    <h2 id="h-baru">Yang baru di 0.4.5</h2>
     <ul>
-      <li><b>Gembok layar kunci gaya iOS.</b> Pulau memanjang dari lubang kamera, kait meletup terbuka, gembok berdenyut, lalu kembali masuk. Letak kiri dan kanan tetap bisa dipilih.</li>
+      <li><b>Gembok layar kunci mengikuti iOS.</b> Ikon gembok baru, pulau tumbuh jadi persegi panjang membulat, kait terangkat lalu bergeser ke kanan saat HP dibuka. Letak kiri dan kanan tetap bisa dipilih.</li>
       <li><b>Mengisi daya.</b> Saat charger dicolok, pulau melebar dengan baterai yang terisi dan persennya.</li>
       <li><b>Senyap dan getar.</b> Lonceng berayun atau bergetar di pulau saat mode dering berubah.</li>
       <li><b>Timer dengan cincin.</b> Hitung mundur berjalan tiap detik dan cincin di sekitar ikon menyusut mengikuti sisa waktu.</li>
@@ -528,7 +530,7 @@ footer a { color: var(--ink-2); }
     mundur: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>',
     lanjut: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>',
     jeda: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>',
-    gembok: '<svg viewBox="0 0 32 32" fill="none"><path class="kait" d="M11 15v-4a5 5 0 0 1 10 0v4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect class="badan" x="8.5" y="14.5" width="15" height="11" rx="3" fill="#fff"/></svg>'
+    gembok: '<svg viewBox="-11 -12 23 21" fill="none"><rect x="-6.5" y="-2.5" width="13" height="10" rx="2.8" fill="#fff"/><g class="kait"><path d="M-3.4 -2.3V-5.7A3.4 3.4 0 0 1 3.4 -5.7V-2.3" stroke="#fff" stroke-width="2.3"/><rect class="kaki" x="-4.55" y="-2.4" width="2.3" height="2.1" fill="#fff"/></g></svg>'
   };
   var LIRIK = ['Lampu kota mulai menyala', 'Kita jalan pelan saja', 'Angin malam bawa cerita', 'Sampai pagi tiba'];
 
@@ -554,7 +556,7 @@ footer a { color: var(--ink-2); }
         '<div class="besar"><div class="baris"><span class="sampul" style="width:52px;height:52px;border-radius:14px">' + I.not.replace('<svg', '<svg style="width:26px;height:26px"') + '</span><span style="flex:1"><span class="judul">Senja di Kota</span><span class="sub" style="display:block">Band Contoh</span></span></div><span class="lirik" style="font-size:14px">' + l + '</span><div class="prog"><b data-prog></b></div><div class="kontrol">' + I.mundur + '<span class="main">' + I.jeda + '</span>' + I.lanjut + '</div></div>'];
     }
     if (a === 'wifi') return [190, 0, '<div class="ringkas" style="padding-left:6px"><span class="ikon-app" style="background:#2f6f6b;border-radius:50%">' + I.wifi + '</span><span class="t">Wi-Fi</span><span class="t hijau kanan-isi" style="font-weight:500">Tersambung</span></div>', ''];
-    if (a === 'kunci') return [64, 0, '<div class="kunci-baris" data-gembok><span class="gembok">' + I.gembok + '</span></div>', ''];
+    if (a === 'kunci') return [82, 0, '<div class="kunci-baris" data-gembok><span class="gembok">' + I.gembok + '</span></div>', ''];
     if (a === 'cas') return [212, 0, '<div class="cas"><span class="t">Mengisi daya</span><span class="t hijau" style="flex:none">64%</span><span class="bat"><b></b></span></div>', ''];
   }
 
@@ -608,7 +610,7 @@ footer a { color: var(--ink-2); }
       if (!diam) putar = setInterval(function () { iL = (iL + 1) % LIRIK.length; hp.tampil('musik', { m: 'lirik', i: iL }); }, 2600);
     } else hp.tampil(a);
     // Seperti iOS: pulau gembok memanjang ke bawah, gembok di bawah kamera.
-    if (a === 'kunci') hp.el.style.height = '60px';
+    if (a === 'kunci') { hp.el.style.height = '70px'; hp.el.style.borderRadius = '19px'; } else hp.el.style.borderRadius = '';
     if (a === 'panggilan') mulai = Date.now();
     $('#petunjuk').textContent = PETUNJUK[a];
     $$('#adegan button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.a === a)); });
@@ -623,7 +625,7 @@ footer a { color: var(--ink-2); }
       var g = $('#pulau [data-gembok]');
       if (g && !g.classList.contains('terbuka')) {
         g.classList.add('terbuka');
-        setTimeout(function () { hp.el.style.width = '34px'; hp.el.style.height = '34px'; hp.el.style.opacity = '0'; }, 600);
+        setTimeout(function () { hp.el.style.width = '34px'; hp.el.style.height = '34px'; hp.el.style.borderRadius = ''; hp.el.style.opacity = '0'; }, 540);
         setTimeout(function () { pilih('idle'); }, 1100);
       }
       return;
