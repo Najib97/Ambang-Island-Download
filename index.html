@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ambang Island — Pulau di tepi layarmu</title>
+<meta name="description" content="Ambang Island mengubah lubang kamera HP jadi pulau yang hidup: panggilan, pesan yang bisa dibalas, musik dengan lirik, dan kabar HP. Memakai Hyper Island asli di HyperOS. Gratis, tanpa izin internet." />
+<meta property="og:title" content="Ambang Island — Pulau di tepi layarmu" />
+<meta property="og:description" content="Dynamic Island untuk HyperOS: panggilan, pesan yang bisa dibalas, musik dengan lirik, dan kabar HP. Gratis, tanpa izin internet." />
+<meta property="og:image" content="https://najib97.github.io/Ambang-Island-Download/images/icon.png" />
+<meta name="theme-color" content="#030809" />
+<link rel="icon" href="images/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+  (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t); })();
+</script>
+<style>
+/* =====================================================================
+   Ambang Island — landing 1.0 · "Aura"
+   Grid Swiss dan huruf keluarga NaJiB, warna dari logo: laut gelap + aura hijau, sian, ungu.
+   ===================================================================== */
+:root, :root[data-theme="dark"] {
+  --bg: #050b0c; --bg-2: #081415; --card: #0c1b1c; --raised: #12262a;
+  --line: rgba(148,190,186,.14); --line-2: rgba(148,190,186,.3);
+  --fg: #f2fbf9; --fg2: #c4d6d3; --muted: #8aa3a0;
+  --acc: #5fe093; --acc-hi: #7df0ae; --acc-ink: #03200f; --acc-text: #5fe093; --acc-soft: rgba(95,224,147,.11);
+  --cyan: #3dd9eb; --violet: #9a86ff; --pink: #ff7a93; --warn: #ffb15c;
+  --grid: rgba(255,255,255,.028); --grid-2: rgba(255,255,255,.05);
+  --shadow: rgba(0,0,0,.6); --nav: rgba(5,11,12,.78);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #eef5f4; --bg-2: #ffffff; --card: #ffffff; --raised: #e3eeec;
+  --line: rgba(6,40,38,.1); --line-2: rgba(6,40,38,.22);
+  --fg: #061a19; --fg2: #24413e; --muted: #557370;
+  --acc: #0f8a4a; --acc-hi: #0b7340; --acc-ink: #ffffff; --acc-text: #0b7a42; --acc-soft: rgba(15,138,74,.09);
+  --cyan: #0b8ea0; --violet: #6b55e0; --pink: #d83c5e; --warn: #b5650a;
+  --grid: rgba(6,40,38,.035); --grid-2: rgba(6,40,38,.06);
+  --shadow: rgba(6,40,38,.18); --nav: rgba(238,245,244,.86);
+  color-scheme: light;
+}
+:root {
+  --display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --serif: "Instrument Serif", Georgia, serif;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --spring: cubic-bezier(.34,1.35,.5,1);
+  --aura: linear-gradient(100deg, #5fe093, #3dd9eb 50%, #9a86ff);
+  --max: 1200px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background:
+    linear-gradient(var(--grid-2) 1px, transparent 1px) 0 0 / 128px 128px,
+    linear-gradient(90deg, var(--grid-2) 1px, transparent 1px) 0 0 / 128px 128px,
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--bg);
+  color: var(--fg); font: 16.5px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  transition: background-color .4s, color .4s;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(22px, env(safe-area-inset-right)); }
+.mono { font-family: var(--mono); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.aura-text { background: var(--aura); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- tombol ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 16px; font: 700 15.5px var(--sans); transition: transform .25s var(--ease), background-color .2s, border-color .2s, box-shadow .25s; }
+.btn svg { width: 19px; height: 19px; flex: none; }
+.btn small { font: 500 12.5px var(--mono); opacity: .75; }
+.btn-acc { background: var(--acc); color: var(--acc-ink); box-shadow: 0 14px 30px -14px var(--acc), inset 0 1px 0 rgba(255,255,255,.3); }
+.btn-acc:hover { background: var(--acc-hi); transform: translateY(-2px); }
+.btn-acc:active { transform: translateY(0) scale(.98); }
+.btn-line { border: 1px solid var(--line-2); background: var(--card); }
+.btn-line:hover { border-color: var(--acc); transform: translateY(-2px); }
+
+/* ---------- nav ---------- */
+.nav { position: sticky; top: 0; z-index: 40; background: var(--nav); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 22px; height: 68px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; font: 600 23px var(--serif); letter-spacing: .2px; }
+.brand img { width: 34px; height: 34px; border-radius: 10px; }
+.brand span { white-space: nowrap; }
+@media (max-width: 420px) { .brand { font-size: 20px; gap: 8px; } .nav .wrap { gap: 10px; } .hp { width: 292px; height: 600px; border-radius: 48px; } .pulau.buka { width: 268px; } }
+.brand i { font-style: italic; color: var(--muted); }
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a { padding: 8px 12px; border-radius: 10px; font: 600 14.5px var(--sans); color: var(--fg2); }
+.nav-links a:hover { background: var(--acc-soft); color: var(--fg); }
+.tema { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line); }
+.tema:hover { border-color: var(--line-2); }
+.tema svg { width: 19px; height: 19px; }
+.nav .btn { min-height: 44px; padding: 0 16px; font-size: 14.5px; }
+@media (max-width: 900px) { .nav-links { display: none; } .nav .tema { margin-left: auto; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; padding: 64px 0 40px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 720px; height: 720px; background: radial-gradient(closest-side, rgba(95,224,147,.18), rgba(61,217,235,.08) 55%, transparent); pointer-events: none; }
+.hero .wrap { display: grid; grid-template-columns: 1.08fr .92fr; gap: 48px; align-items: center; position: relative; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border: 1px solid var(--line-2); border-radius: 999px; font: 500 13px var(--mono); color: var(--fg2); background: var(--card); }
+.eyebrow b { padding: 3px 9px; border-radius: 999px; background: var(--acc); color: var(--acc-ink); font-weight: 600; }
+h1 { font: 800 clamp(44px, 6.4vw, 86px)/.98 var(--display); letter-spacing: -2.4px; margin: 22px 0 22px; }
+h1 em { font: italic 400 1.08em var(--serif); letter-spacing: -1px; }
+.lead { font-size: 19px; color: var(--fg2); max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.fakta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font: 500 13.5px var(--mono); color: var(--muted); }
+.fakta span { display: inline-flex; align-items: center; gap: 8px; }
+.fakta span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 10px var(--acc); }
+@media (max-width: 980px) { .hero .wrap { grid-template-columns: 1fr; } .hero { padding-top: 40px; } }
+
+/* ---------- HP dan pulau ---------- */
+.panggung { display: grid; justify-items: center; gap: 18px; }
+.hp { position: relative; width: 318px; height: 650px; border-radius: 52px; padding: 11px; background: linear-gradient(160deg, #2a3436, #0a0f10 40%, #1c2527); box-shadow: 0 50px 90px -40px var(--shadow), 0 0 0 1px rgba(255,255,255,.06) inset; }
+.layar { position: relative; width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: radial-gradient(120% 70% at 20% 0%, #1b8f86 0%, #0d5153 38%, #062223 70%, #030809 100%); }
+.layar::after { content: ""; position: absolute; left: -20%; right: -20%; bottom: -14%; height: 46%; border-radius: 50%; background: radial-gradient(closest-side, rgba(98,188,172,.55), transparent); }
+.status { position: absolute; top: 16px; left: 26px; right: 24px; display: flex; justify-content: space-between; font: 600 13px var(--sans); color: #fff; z-index: 1; transition: opacity .3s; }
+.status .ik { display: flex; gap: 5px; align-items: center; }
+.status svg { width: 15px; height: 15px; }
+.jam-besar { position: absolute; top: 120px; left: 0; right: 0; text-align: center; color: #fff; font: 200 76px/1 var(--display); letter-spacing: -2px; opacity: .92; }
+.jam-besar small { display: block; font: 500 14px var(--sans); letter-spacing: 0; margin-top: 8px; opacity: .75; }
+.layar.kunci .jam-besar { opacity: 1; }
+
+.pulau { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); z-index: 3; width: 120px; height: 34px; border-radius: 20px; background: #000; color: #fff; overflow: hidden; cursor: pointer;
+  transition: width .55s var(--spring), height .55s var(--spring), border-radius .55s var(--spring), box-shadow .4s; box-shadow: 0 10px 24px -10px rgba(0,0,0,.7); }
+.pulau.buka { width: 292px; border-radius: 34px; }
+.pulau .lapis { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.pulau .lapis.aktif { opacity: 1; transition-delay: .12s; }
+.ringkas { display: flex; align-items: center; height: 34px; padding: 0 12px 0 7px; gap: 8px; white-space: nowrap; }
+.logo-k { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; flex: none; }
+.logo-k svg { width: 14px; height: 14px; }
+.hijau { color: #5fe093; }
+.t13 { font: 600 13px var(--sans); }
+.isi-kanan { margin-left: auto; }
+.bulat-k { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--sans); background: #157a7c; flex: none; }
+.sampul { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #ff5e7e, #8e44ff 55%, #2d6bff); display: grid; place-items: center; flex: none; box-shadow: 0 0 0 1.6px #000, 0 0 0 3.2px var(--warna, #ff7a93); }
+.sampul svg { width: 12px; height: 12px; }
+.lirik { color: var(--warna, #ff7a93); font: 600 13px var(--sans); overflow: hidden; text-overflow: clip; }
+.gel { display: flex; gap: 2px; align-items: center; height: 16px; margin-left: auto; }
+.gel i { width: 3px; border-radius: 2px; background: var(--warna, #ff7a93); height: 40%; animation: gel 0.9s ease-in-out infinite; }
+.gel i:nth-child(2) { animation-delay: -.3s; } .gel i:nth-child(3) { animation-delay: -.55s; } .gel i:nth-child(4) { animation-delay: -.15s; } .gel i:nth-child(5) { animation-delay: -.7s; }
+@keyframes gel { 0%, 100% { height: 28%; } 50% { height: 100%; } }
+.besar { padding: 16px 18px; display: grid; gap: 12px; }
+.baris { display: flex; align-items: center; gap: 14px; }
+.foto { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font: 700 22px var(--sans); background: #157a7c; flex: none; position: relative; }
+.foto .badge { position: absolute; right: -4px; bottom: -4px; width: 22px; height: 22px; border-radius: 7px; border: 2.5px solid #000; display: grid; place-items: center; }
+.foto .badge svg { width: 12px; height: 12px; }
+.ttl { font: 700 17px var(--sans); line-height: 1.2; }
+.sub { font: 500 14px var(--sans); color: #b4bcbd; line-height: 1.35; }
+.tmb { display: flex; gap: 8px; }
+.tmb span { flex: 1; height: 42px; border-radius: 21px; display: grid; place-items: center; font: 700 14px var(--sans); background: #2b3133; }
+.ang { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.ang svg { width: 22px; height: 22px; }
+.prog { height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); overflow: hidden; }
+.prog b { display: block; height: 100%; width: 22%; background: var(--warna, #ff7a93); transition: width 1s linear; }
+.waktu { display: flex; justify-content: space-between; font: 500 11.5px var(--mono); color: #b4bcbd; margin-top: -6px; }
+.kontrol { display: flex; justify-content: center; align-items: center; gap: 30px; }
+.kontrol svg { width: 24px; height: 24px; }
+.kontrol .main { width: 46px; height: 46px; border-radius: 50%; background: var(--warna, #ff7a93); color: #000; display: grid; place-items: center; }
+.glow { position: absolute; inset: 0; background: radial-gradient(120% 90% at 10% 0%, color-mix(in srgb, var(--warna, #ff7a93) 45%, transparent), transparent 65%); pointer-events: none; }
+.gembok { display: grid; place-items: center; height: 34px; }
+.gembok svg { width: 18px; height: 18px; }
+.gembok .kait { transform-origin: 16px 9px; transition: transform .45s var(--spring), stroke .3s; }
+.gembok.terbuka .kait { transform: translateY(-2.5px) rotate(-26deg); stroke: #5fe093; }
+.gembok.terbuka .badan { fill: #5fe093; }
+.petunjuk { font: 500 13px var(--mono); color: var(--muted); text-align: center; min-height: 20px; }
+.adegan { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 360px; }
+.adegan button { padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); font: 600 13px var(--sans); color: var(--fg2); background: var(--card); min-height: 38px; transition: border-color .2s, background-color .2s, color .2s; }
+.adegan button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+
+/* ---------- bagian ---------- */
+section { padding: 96px 0; }
+.kepala { max-width: 760px; margin-bottom: 48px; }
+.label { font: 600 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc-text); }
+h2 { font: 800 clamp(34px, 4.6vw, 58px)/1.02 var(--display); letter-spacing: -1.6px; margin: 14px 0 16px; }
+h2 em { font: italic 400 1.1em var(--serif); letter-spacing: -.5px; }
+.kepala p { color: var(--fg2); font-size: 18px; }
+
+.pita { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
+.pita .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.pita div b { display: block; font: 700 26px var(--display); letter-spacing: -.5px; }
+.pita div span { font: 500 13.5px var(--mono); color: var(--muted); }
+@media (max-width: 760px) { .pita .wrap { grid-template-columns: 1fr 1fr; } }
+
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.kartu { position: relative; grid-column: span 2; padding: 26px; border: 1px solid var(--line); border-radius: 26px; background: var(--card); overflow: hidden; transition: border-color .3s, transform .35s var(--ease); }
+.kartu:hover { border-color: var(--line-2); transform: translateY(-3px); }
+.kartu.lebar { grid-column: span 3; }
+.kartu .nomor { font: 500 12.5px var(--mono); color: var(--muted); }
+.kartu h3 { font: 700 22px/1.2 var(--display); letter-spacing: -.4px; margin: 14px 0 8px; }
+.kartu p { color: var(--fg2); font-size: 15.5px; }
+.ikon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc-text); }
+.ikon svg { width: 22px; height: 22px; }
+.mini { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 6px; border-radius: 18px; background: #000; color: #fff; font: 600 13px var(--sans); }
+@media (max-width: 980px) { .kartu, .kartu.lebar { grid-column: span 3; } }
+@media (max-width: 640px) { .bento { grid-template-columns: 1fr; } .kartu, .kartu.lebar { grid-column: auto; } }
+
+.musik { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.pilihan { display: grid; gap: 10px; margin-top: 26px; }
+.pilihan button { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); text-align: left; transition: border-color .2s, background-color .2s; min-height: 64px; }
+.pilihan button b { display: block; font: 700 16px var(--sans); }
+.pilihan button span { font-size: 14px; color: var(--muted); }
+.pilihan button[aria-pressed="true"] { border-color: var(--acc); background: var(--acc-soft); }
+.pilihan .no { font: 600 13px var(--mono); color: var(--acc-text); width: 26px; }
+.demo-musik { display: grid; justify-items: center; gap: 24px; padding: 48px 20px; border: 1px solid var(--line); border-radius: 30px; background: radial-gradient(90% 70% at 50% 0%, rgba(255,122,147,.14), transparent 70%), var(--card); }
+.demo-musik .pulau { position: relative; top: 0; left: 0; transform: none; }
+.catatan { font-size: 14px; color: var(--muted); max-width: 30em; text-align: center; }
+@media (max-width: 900px) { .musik { grid-template-columns: 1fr; } }
+
+.galeri { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; }
+.galeri figure { flex: none; width: 248px; scroll-snap-align: start; }
+.galeri img { width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); box-shadow: 0 30px 60px -36px var(--shadow); aspect-ratio: 786/1746; object-fit: cover; background: var(--raised); }
+.galeri figcaption { font: 500 13.5px var(--mono); color: var(--muted); margin-top: 12px; }
+
+.privasi { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; }
+.izin { border: 1px solid var(--line); border-radius: 26px; background: var(--card); overflow: hidden; }
+.izin div { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+.izin div:last-child { border-bottom: 0; }
+.izin b { font: 700 15.5px var(--sans); }
+.izin code { font: 500 12px var(--mono); color: var(--muted); grid-column: 1; }
+.izin span { grid-row: span 2; align-self: center; font: 600 12.5px var(--mono); padding: 4px 10px; border-radius: 999px; background: var(--acc-soft); color: var(--acc-text); }
+.izin span.tidak { background: rgba(255,122,147,.12); color: var(--pink); }
+@media (max-width: 900px) { .privasi { grid-template-columns: 1fr; } }
+
+.langkah { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: l; }
+.langkah li { list-style: none; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); counter-increment: l; }
+.langkah li::before { content: "0" counter(l); display: block; font: 600 13px var(--mono); color: var(--acc-text); margin-bottom: 14px; }
+.langkah b { display: block; font: 700 17px var(--sans); margin-bottom: 6px; }
+.langkah p { font-size: 15px; color: var(--fg2); }
+@media (max-width: 900px) { .langkah { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .langkah { grid-template-columns: 1fr; } }
+
+.unduh { position: relative; padding: 56px; border-radius: 34px; overflow: hidden; background: #030809; color: #f2fbf9; border: 1px solid rgba(95,224,147,.25); }
+.unduh::before { content: ""; position: absolute; inset: auto -10% -60% -10%; height: 120%; background: radial-gradient(closest-side, rgba(95,224,147,.28), rgba(61,217,235,.12) 50%, transparent); }
+.unduh > * { position: relative; }
+.unduh h2 { color: #fff; }
+.unduh p { color: #c4d6d3; max-width: 36em; }
+.unduh .cta .btn-line { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.2); color: #fff; }
+.unduh .kecil { margin-top: 20px; font: 500 13px var(--mono); color: #8aa3a0; }
+@media (max-width: 640px) { .unduh { padding: 34px 24px; } }
+
+details { border-bottom: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; padding: 22px 0; font: 700 18px var(--sans); display: flex; justify-content: space-between; gap: 20px; min-height: 44px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 400 26px/1 var(--mono); color: var(--acc-text); transition: transform .3s var(--ease); }
+details[open] summary::after { transform: rotate(45deg); }
+details p { padding: 0 0 22px; color: var(--fg2); max-width: 48em; }
+
+footer { padding: 48px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer .wrap { display: grid; gap: 10px; }
+footer a { color: var(--fg2); text-decoration: underline; text-underline-offset: 3px; }
+
+.muncul { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.muncul.tampak { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .muncul { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#isi">Lewati ke isi</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Ambang Island, ke atas">
+      <img src="images/icon-192.png" alt="" width="34" height="34" />
+      <span>Ambang <i>Island</i></span>
+    </a>
+    <nav class="nav-links" aria-label="Bagian halaman">
+      <a href="#fitur">Fitur</a>
+      <a href="#musik">Musik</a>
+      <a href="#privasi">Privasi</a>
+      <a href="#pasang">Pasang</a>
+      <a href="#tanya">Tanya</a>
+    </nav>
+    <button class="tema" id="tema" type="button" aria-label="Ganti tema terang atau gelap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn btn-acc" href="#unduh">Download</a>
+  </div>
+</header>
+
+<main id="isi">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><b>0.4.0</b> Untuk HyperOS · Android 10 ke atas</span>
+      <h1>Pulau di <em class="aura-text">tepi</em> layarmu.</h1>
+      <p class="lead">Ambang Island mengubah lubang kamera jadi pulau yang hidup: panggilan, pesan yang bisa langsung dibalas, musik dengan lirik, dan kabar HP. Di HyperOS memakai Hyper Island asli, jadi bilah status ikut bergeser.</p>
+      <div class="cta">
+        <a class="btn btn-acc" href="#unduh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+          Download APK <small>gratis</small>
+        </a>
+        <a class="btn btn-line" href="#fitur">Lihat fitur</a>
+      </div>
+      <div class="fakta"><span>Tanpa izin internet</span><span>Tanpa root</span><span>Gratis</span></div>
+    </div>
+
+    <div class="panggung">
+      <div class="hp" aria-label="Contoh HP dengan Ambang Island">
+        <div class="layar" id="layar">
+          <div class="status" id="status"><span id="jamStatus">09.41</span><span class="ik">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 18.5a1.8 1.8 0 1 0 0 .01zM2 8.8a14.5 14.5 0 0 1 20 0l-1.6 1.7a12.2 12.2 0 0 0-16.8 0zm3.4 3.5a9.6 9.6 0 0 1 13.2 0L17 14a7.3 7.3 0 0 0-10 0z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="9" width="11" height="6" rx="1"/><rect x="20" y="10" width="2" height="4" rx="1"/></svg>
+          </span></div>
+          <div class="jam-besar" id="jamBesar">09.41<small>Senin, 22 Desember</small></div>
+          <div class="pulau" id="pulau" role="button" tabindex="0" aria-label="Pulau. Ketuk untuk membuka atau menutup."></div>
+        </div>
+      </div>
+      <p class="petunjuk" id="petunjuk" aria-live="polite">Ketuk pulaunya</p>
+      <div class="adegan" id="adegan" role="group" aria-label="Pilih contoh">
+        <button type="button" data-a="idle">Idle</button>
+        <button type="button" data-a="panggilan">Panggilan</button>
+        <button type="button" data-a="pesan">Pesan</button>
+        <button type="button" data-a="musik">Musik</button>
+        <button type="button" data-a="wifi">Wi-Fi</button>
+        <button type="button" data-a="kunci">Layar kunci</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pita">
+  <div class="wrap">
+    <div><b class="aura-text">Hyper Island</b><span>asli, bukan tempelan</span></div>
+    <div><b>1–9</b><span>notifikasi bersamaan</span></div>
+    <div><b>0</b><span>izin internet</span></div>
+    <div><b>16 MB</b><span>satu APK</span></div>
+  </div>
+</div>
+
+<section id="fitur">
+  <div class="wrap">
+    <div class="kepala muncul">
+      <span class="label">Fitur</span>
+      <h2>Semua kabar, <em>satu pulau.</em></h2>
+      <p>Ambang Island membaca notifikasi lalu menampilkannya di sekitar lubang kamera. Ketuk untuk membuka aplikasi, tarik ke bawah untuk jendela mengambang.</p>
+    </div>
+    <div class="bento">
+      <article class="kartu lebar muncul">
+        <span class="nomor">01</span>
+        <div class="ikon" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+        <h3>Panggilan</h3>
+        <p>Angkat dan tolak dari pulau. Setelah diangkat, durasi berjalan tiap detik di sisi kanan.</p>
+        <span class="mini"><span class="logo-k" style="background:#1b8549"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="hijau">02:47</span></span>
+      </article>
+      <article class="kartu lebar muncul">
+        <span class="nomor">02</span>
+        <div class="ikon" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></div>
+        <h3>Pesan yang bisa dibalas</h3>
+        <p>Balas WhatsApp, Messenger, DM Instagram, dan aplikasi chat lain tanpa membukanya. Riwayat percakapan dari orang yang sama ikut tampil.</p>
+        <span class="mini"><span class="logo-k" style="background:#1b8549"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 4h16v12H7l-3 3z"/></svg></span>Rina<span class="bulat-k" style="width:22px;height:22px;margin-left:8px">R</span></span>
+      </article>
+      <article class="kartu muncul">
+        <span class="nomor">03</span>
+        <h3>Musik dan lirik</h3>
+        <p>Sampul, cincin progres, gelombang, atau lirik yang membuat pulau melebar mengikuti tiap baris.</p>
+      </article>
+      <article class="kartu muncul">
+        <span class="nomor">04</span>
+        <h3>Kabar HP</h3>
+        <p>Wi-Fi, headset Bluetooth, baterai lemah atau penuh, mode pesawat, hemat baterai, dan senter muncul sebentar.</p>
+      </article>
+      <article class="kartu muncul">
+        <span class="nomor">05</span>
+        <h3>Gembok layar kunci</h3>
+        <p>Gembok di pulau terbuka saat HP dibuka. Halus, cepat, lalu menghilang.</p>
+      </article>
+      <article class="kartu muncul">
+        <span class="nomor">06</span>
+        <h3>Pulau idle dan dashboard</h3>
+        <p>Jam atau baterai saat tidak ada kabar. Ketuk sekali untuk dashboard: musik, senter, kamera, dan pesan terakhir.</p>
+      </article>
+      <article class="kartu muncul">
+        <span class="nomor">07</span>
+        <h3>Jendela mengambang</h3>
+        <p>Tarik pulau ke bawah untuk membuka aplikasinya di jendela kecil, tanpa meninggalkan layar sekarang.</p>
+      </article>
+      <article class="kartu muncul">
+        <span class="nomor">08</span>
+        <h3>Atur sampai detail</h3>
+        <p>Pengaturan khusus WhatsApp, Instagram, dan chat lain; pesan permanen; panjang, warna, dan bentuk logo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="musik">
+  <div class="wrap musik">
+    <div class="muncul">
+      <span class="label">Pulau musik</span>
+      <h2>Lagu yang <em>terlihat.</em></h2>
+      <p style="color:var(--fg2);font-size:18px">Warna pulau mengikuti sampul album. Geser ke kiri atau kanan untuk ganti lagu, ketuk garis progres untuk loncat.</p>
+      <div class="pilihan" id="pilihMusik" role="group" aria-label="Isi sisi kanan pulau musik">
+        <button type="button" data-m="lirik" aria-pressed="true"><span class="no">01</span><span><b>Lirik</b><span>Pulau melebar mengikuti baris yang dinyanyikan</span></span></button>
+        <button type="button" data-m="gelombang" aria-pressed="false"><span class="no">02</span><span><b>Gelombang</b><span>Batang equalizer yang bergerak</span></span></button>
+        <button type="button" data-m="judul" aria-pressed="false"><span class="no">03</span><span><b>Judul lagu</b><span>Teks berjalan bila panjang</span></span></button>
+        <button type="button" data-m="waktu" aria-pressed="false"><span class="no">04</span><span><b>Sisa waktu</b><span>Hitung mundur sampai lagu selesai</span></span></button>
+      </div>
+    </div>
+    <div class="demo-musik muncul">
+      <div class="pulau" id="pulauMusik" role="img" aria-label="Contoh pulau musik"></div>
+      <p class="catatan">Lirik muncul dari pemutar yang mengirim lirik ke bilah status. Ambang Island tidak mengambil lirik dari internet.</p>
+    </div>
+  </div>
+</section>
+
+<section id="layar" style="padding-top:24px">
+  <div class="wrap">
+    <div class="kepala muncul">
+      <span class="label">Pengaturan</span>
+      <h2>Rapi, terang, <em>dan gelap.</em></h2>
+    </div>
+    <div class="galeri muncul" tabindex="0" aria-label="Tangkapan layar pengaturan, geser ke samping">
+      <figure><img src="images/beranda.webp" alt="Beranda: pratinjau pulau dan jenis notifikasi" loading="lazy" width="786" height="1746" /><figcaption>Beranda</figcaption></figure>
+      <figure><img src="images/musik.webp" alt="Tampilan: pulau musik dengan lirik" loading="lazy" width="786" height="1746" /><figcaption>Pulau musik</figcaption></figure>
+      <figure><img src="images/khusus.webp" alt="Pengaturan khusus WhatsApp" loading="lazy" width="786" height="1746" /><figcaption>Khusus WhatsApp</figcaption></figure>
+      <figure><img src="images/perilaku.webp" alt="Perilaku: lama di pulau dan balas pesan" loading="lazy" width="786" height="1746" /><figcaption>Perilaku</figcaption></figure>
+      <figure><img src="images/izin.webp" alt="Izin: langkah yang perlu diberikan" loading="lazy" width="786" height="1746" /><figcaption>Izin</figcaption></figure>
+      <figure><img src="images/beranda-gelap.webp" alt="Beranda dalam tema gelap" loading="lazy" width="786" height="1746" /><figcaption>Tema gelap</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="privasi">
+  <div class="wrap privasi">
+    <div class="muncul">
+      <span class="label">Privasi</span>
+      <h2>Isi pesanmu <em>tetap di HP.</em></h2>
+      <p style="color:var(--fg2);font-size:18px">Ambang Island tidak punya izin internet, jadi tidak bisa mengirim apa pun ke luar. Isi notifikasi hanya dipakai di memori untuk menggambar pulau, tidak ditulis ke log dan tidak disimpan.</p>
+    </div>
+    <div class="izin muncul" role="list" aria-label="Izin yang dipakai">
+      <div role="listitem"><b>Akses notifikasi</b><span>dipakai</span><code>membaca kabar untuk pulau</code></div>
+      <div role="listitem"><b>Notifikasi</b><span>dipakai</span><code>menampilkan Hyper Island</code></div>
+      <div role="listitem"><b>Tampil di atas aplikasi lain</b><span>dipakai</span><code>pulau melayang di HP non-HyperOS</code></div>
+      <div role="listitem"><b>Aksesibilitas</b><span>dipakai</span><code>tetap jalan setelah ditutup, gembok layar kunci; tidak membaca layar</code></div>
+      <div role="listitem"><b>Internet</b><span class="tidak">tidak ada</span><code>tidak ada data yang keluar dari HP</code></div>
+    </div>
+  </div>
+</section>
+
+<section id="pasang" style="padding-top:24px">
+  <div class="wrap">
+    <div class="kepala muncul">
+      <span class="label">Pasang</span>
+      <h2>Empat langkah, <em>selesai.</em></h2>
+    </div>
+    <ol class="langkah">
+      <li class="muncul"><b>Download APK</b><p>Pilih versi Lengkap. Versi Uji hanya berisi contoh, cocok untuk mencoba tampilannya dulu.</p></li>
+      <li class="muncul"><b>Pasang</b><p>Buka file APK dan izinkan pemasangan dari peramban atau pengelola file yang dipakai.</p></li>
+      <li class="muncul"><b>Beri izin</b><p>Ikuti tab Izin: akses notifikasi, notifikasi fokus, dan aksesibilitas supaya tetap jalan.</p></li>
+      <li class="muncul"><b>Atur pulaunya</b><p>Pilih aplikasi, warna, panjang, musik, dan pulau idle sesuai selera.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="unduh" style="padding-top:24px">
+  <div class="wrap">
+    <div class="unduh muncul">
+      <span class="label" style="color:#5fe093">Download</span>
+      <h2>Ambang Island <em class="aura-text">0.4.0</em></h2>
+      <p>Gratis untuk Android 10 ke atas. Paling lengkap di HyperOS (Xiaomi, Redmi, POCO). Di HP lain memakai pulau melayang.</p>
+      <div class="cta">
+        <a class="btn btn-acc" href="https://github.com/Najib97/Ambang-Island-Download/releases/latest/download/Ambang-Island.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+          Versi Lengkap <small>APK · 16 MB</small>
+        </a>
+        <a class="btn btn-line" href="https://github.com/Najib97/Ambang-Island-Download/releases/latest/download/Ambang-Island-Uji.apk">Versi Uji <small>contoh saja</small></a>
+      </div>
+      <p class="kecil">Semua versi: <a href="https://github.com/Najib97/Ambang-Island-Download/releases" style="color:#c4d6d3;text-decoration:underline">GitHub Releases</a> · Versi awal, belum banyak diuji di berbagai HP.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tanya" style="padding-top:24px">
+  <div class="wrap" style="max-width:860px">
+    <div class="kepala muncul"><span class="label">Tanya jawab</span><h2>Yang sering <em>ditanya.</em></h2></div>
+    <details><summary>Perlu root?</summary><p>Tidak. Ambang Island memakai izin Android biasa: akses notifikasi, notifikasi, tampil di atas aplikasi lain, dan aksesibilitas.</p></details>
+    <details><summary>Bisa di HP selain Xiaomi?</summary><p>Bisa, untuk Android 10 ke atas. Di HyperOS memakai Hyper Island asli. Di HP lain, pulau digambar sendiri dan melayang di atas layar.</p></details>
+    <details><summary>Kenapa lirik tidak muncul?</summary><p>Lirik hanya datang dari pemutar yang mengirim lirik ke bilah status. Ambang Island sengaja tidak memakai internet, jadi tidak mencari lirik sendiri.</p></details>
+    <details><summary>Android memperingatkan saat memasang?</summary><p>Aplikasi dari luar Play Store biasanya diberi peringatan, terutama yang meminta akses notifikasi. Bila versi Lengkap tidak bisa dipasang, coba versi Uji untuk melihat tampilannya.</p></details>
+    <details><summary>Boros baterai?</summary><p>Tidak. Layanan dan pulau ditulis langsung dengan Kotlin, tanpa mesin Flutter di latar. Animasi dan timer berhenti saat layar mati.</p></details>
+    <details><summary>Kenapa butuh aksesibilitas?</summary><p>Hanya untuk dua hal: supaya sistem menyalakan lagi Ambang Island setelah ditutup dari layar Terbaru, dan untuk menggambar gembok di layar kunci. Isi layar tidak dibaca.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 NaJiB · Berkah Tech. Ambang Island gratis.</span>
+    <span>Tidak berafiliasi dengan Xiaomi. HyperOS dan Hyper Island adalah merek milik Xiaomi.</span>
+    <span>Format Hyper Island mengikuti <a href="https://github.com/D4vidDf/HyperBridge">HyperBridge</a> oleh D4vidDf (Apache-2.0). Ikon dari Material Icons (Apache-2.0).</span>
+    <span><a href="https://najib97.github.io/">Produk lain dari NaJiB</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  // ---- tema ----
+  $('#tema').addEventListener('click', function () {
+    var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  addEventListener('scroll', function () { $('#nav').classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+
+  // ---- muncul saat digulir ----
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.muncul').forEach(function (el) { io.observe(el); });
+
+  // ---- ikon ----
+  var I = {
+    tel: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v12H7l-3 3z"/></svg>',
+    not: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M9 17a3 3 0 1 1-2-2.8V5l11-2v11a3 3 0 1 1-2-2.8V6.3L9 7.6z"/></svg>',
+    wifi: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 18.5a1.8 1.8 0 1 0 0 .01zM2 8.8a14.5 14.5 0 0 1 20 0l-1.6 1.7a12.2 12.2 0 0 0-16.8 0zm3.4 3.5a9.6 9.6 0 0 1 13.2 0L17 14a7.3 7.3 0 0 0-10 0z"/></svg>',
+    mundur: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>',
+    lanjut: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>',
+    jeda: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>',
+    gembok: '<svg viewBox="0 0 32 32" fill="none"><path class="kait" d="M11 15v-4a5 5 0 0 1 10 0v4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect class="badan" x="8.5" y="14.5" width="15" height="11" rx="3" fill="#fff"/></svg>'
+  };
+  var LIRIK = ['Lampu kota mulai menyala', 'Kita jalan pelan saja', 'Angin malam bawa cerita', 'Sampai pagi tiba'];
+
+  // ---- isi tiap adegan: [lebar ringkas, tinggi buka, html ringkas, html buka] ----
+  function waktu(d) { var m = Math.floor(d / 60), s = d % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function adegan(a, o) {
+    o = o || {};
+    switch (a) {
+      case 'idle': return [128, 0,
+        '<div class="ringkas" style="padding:0 14px"><span class="t13" data-jam>09.41</span><span class="t13 hijau isi-kanan">87%</span></div>', ''];
+      case 'panggilan': return [158, 150,
+        '<div class="ringkas"><span class="logo-k" style="background:#1b8549">' + I.tel + '</span><span class="t13 hijau isi-kanan" data-durasi>00:00</span></div>',
+        '<div class="besar"><div class="baris"><span class="foto">I<span class="badge" style="background:#1b8549">' + I.tel + '</span></span><span style="flex:1"><span class="sub" style="display:block;font-size:13px">Panggilan suara</span><span class="ttl">Ibu</span></span><span class="t13 hijau" style="font-size:26px;font-weight:500" data-durasi>00:00</span></div><div class="tmb"><span style="background:#d5382c">Akhiri</span><span>Speaker</span></div></div>'];
+      case 'pesan': return [128, 164,
+        '<div class="ringkas"><span class="logo-k" style="background:#1b8549">' + I.chat + '</span><span class="t13">Rina</span><span class="bulat-k isi-kanan">R</span></div>',
+        '<div class="besar"><div class="baris"><span class="foto">R<span class="badge" style="background:#1b8549">' + I.chat + '</span></span><span style="flex:1"><span class="ttl">Rina</span><span class="sub" style="display:block">Aku tunggu di lobi ya, sudah sampai?</span></span></div><div class="tmb"><span>Balas</span><span>Mengambang</span></div></div>'];
+      case 'musik':
+        var m = o.m || 'lirik', l = LIRIK[o.i || 0], kanan;
+        if (m === 'lirik') kanan = '<span class="lirik">' + l + '</span>';
+        else if (m === 'judul') kanan = '<span class="t13">Senja di Kota</span>';
+        else if (m === 'waktu') kanan = '<span class="lirik isi-kanan">-2:51</span>';
+        else kanan = '<span class="gel"><i></i><i></i><i></i><i></i><i></i></span>';
+        var lebar = m === 'lirik' ? Math.min(292, Math.max(150, l.length * 7.2 + 58)) : 150;
+        return [lebar, 196,
+          '<div class="ringkas" style="padding-left:9px"><span class="sampul">' + I.not + '</span>' + kanan + '</div>',
+          '<div class="glow"></div><div class="besar" style="position:relative"><div class="baris"><span class="sampul" style="width:56px;height:56px;border-radius:15px;box-shadow:none">' + I.not.replace('<svg', '<svg style="width:28px;height:28px"') + '</span><span style="flex:1"><span class="ttl">Senja di Kota</span><span class="sub" style="display:block">Band Contoh</span></span><span class="gel" style="height:18px"><i></i><i></i><i></i><i></i><i></i></span></div><span class="lirik" style="font-size:14.5px">' + l + '</span><div class="prog"><b data-prog></b></div><div class="waktu"><span>0:47</span><span>-2:51</span></div><div class="kontrol">' + I.mundur + '<span class="main">' + I.jeda + '</span>' + I.lanjut + '</div></div>'];
+      case 'wifi': return [196, 0,
+        '<div class="ringkas" style="padding-left:6px"><span class="logo-k" style="background:#157a7c;border-radius:50%">' + I.wifi + '</span><span class="t13">Wi-Fi</span><span class="t13 hijau isi-kanan" style="font-weight:500">Tersambung</span></div>', ''];
+      case 'kunci': return [72, 0, '<div class="gembok" data-gembok>' + I.gembok + '</div>', ''];
+    }
+  }
+
+  // ---- satu pulau ----
+  function Pulau(el, opsi) {
+    this.el = el; this.a = null; this.buka = false; this.o = {}; this.bisaBuka = opsi && opsi.bisaBuka;
+  }
+  Pulau.prototype.tampil = function (a, o) {
+    this.a = a; this.o = o || {}; var d = adegan(a, this.o);
+    if (!d[3]) this.buka = false;
+    this.el.style.width = (this.buka ? 292 : d[0]) + 'px';
+    this.el.style.height = (this.buka ? d[1] : 34) + 'px';
+    this.el.classList.toggle('buka', this.buka);
+    var lama = this.el.querySelector('.lapis.aktif');
+    var baru = document.createElement('div');
+    baru.className = 'lapis';
+    baru.innerHTML = this.buka ? d[3] : d[2];
+    this.el.appendChild(baru);
+    requestAnimationFrame(function () { baru.classList.add('aktif'); if (lama) lama.classList.remove('aktif'); });
+    if (lama) setTimeout(function () { lama.remove(); }, 400);
+    detik();
+  };
+  Pulau.prototype.ganti = function () {
+    var d = adegan(this.a, this.o);
+    if (!d[3]) return false;
+    this.buka = !this.buka; this.tampil(this.a, this.o); return true;
+  };
+
+  // ---- waktu berjalan ----
+  var mulai = Date.now();
+  function detik() {
+    var s = Math.floor((Date.now() - mulai) / 1000);
+    document.querySelectorAll('[data-durasi]').forEach(function (e) { var m = Math.floor(s / 60), d = s % 60; e.textContent = (m < 10 ? '0' : '') + m + ':' + (d < 10 ? '0' : '') + d; });
+    var j = new Date(), t = (j.getHours() < 10 ? '0' : '') + j.getHours() + '.' + (j.getMinutes() < 10 ? '0' : '') + j.getMinutes();
+    document.querySelectorAll('[data-jam]').forEach(function (e) { e.textContent = t; });
+    $('#jamStatus').textContent = t; $('#jamBesar').firstChild.textContent = t;
+    document.querySelectorAll('[data-prog]').forEach(function (e) { e.style.width = Math.min(100, 22 + s * 0.4) + '%'; });
+  }
+  setInterval(detik, 1000);
+
+  // ---- HP di hero ----
+  var hp = new Pulau($('#pulau'));
+  var urutan = ['idle', 'pesan', 'musik', 'wifi', 'panggilan', 'kunci'];
+  var kini = 0, otomatis = !diam, jedaOto = null, putarLirik = null, iLirik = 0;
+  var PETUNJUK = { idle: 'Ketuk sekali untuk dashboard', panggilan: 'Ketuk untuk membuka', pesan: 'Ketuk untuk membuka, lalu balas', musik: 'Ketuk untuk kontrol musik', wifi: 'Muncul sebentar saat tersambung', kunci: 'Ketuk untuk membuka kunci' };
+
+  function pilih(a, dariPengguna) {
+    hp.buka = false;
+    var layar = $('#layar');
+    layar.classList.toggle('kunci', a === 'kunci');
+    $('#jamBesar').style.opacity = a === 'kunci' || a === 'idle' ? '' : '0.55';
+    clearInterval(putarLirik);
+    if (a === 'musik') {
+      iLirik = 0; hp.tampil('musik', { m: 'lirik', i: 0 });
+      if (!diam) putarLirik = setInterval(function () { iLirik = (iLirik + 1) % LIRIK.length; hp.tampil('musik', { m: 'lirik', i: iLirik }); }, 2600);
+    } else hp.tampil(a);
+    if (a === 'panggilan') mulai = Date.now();
+    $('#petunjuk').textContent = PETUNJUK[a];
+    document.querySelectorAll('#adegan button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.a === a)); });
+    kini = urutan.indexOf(a);
+    if (dariPengguna) { otomatis = false; clearTimeout(jedaOto); jedaOto = setTimeout(function () { otomatis = !diam; }, 15000); }
+  }
+  document.querySelectorAll('#adegan button').forEach(function (b) { b.addEventListener('click', function () { pilih(b.dataset.a, true); }); });
+
+  function ketukHp() {
+    otomatis = false; clearTimeout(jedaOto); jedaOto = setTimeout(function () { otomatis = !diam; }, 15000);
+    if (hp.a === 'kunci') {
+      var g = $('#pulau [data-gembok]');
+      if (g && !g.classList.contains('terbuka')) {
+        g.classList.add('terbuka'); hp.el.style.width = '112px';
+        setTimeout(function () { hp.el.style.width = '0px'; hp.el.style.opacity = '0'; }, 900);
+        setTimeout(function () { hp.el.style.opacity = ''; pilih('idle'); }, 1500);
+      }
+      return;
+    }
+    if (hp.a === 'idle') { $('#petunjuk').textContent = 'Dashboard terbuka di HP'; return; }
+    if (hp.a === 'musik') { clearInterval(putarLirik); }
+    hp.ganti();
+  }
+  $('#pulau').addEventListener('click', ketukHp);
+  $('#pulau').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ketukHp(); } });
+
+  pilih('idle');
+  setInterval(function () {
+    if (!otomatis || document.hidden) return;
+    var a = urutan[(kini + 1) % urutan.length];
+    pilih(a);
+    if (a === 'pesan') setTimeout(function () { if (otomatis && hp.a === 'pesan') hp.ganti(); }, 1300);
+    if (a === 'kunci') setTimeout(function () { if (otomatis && hp.a === 'kunci') ketukHp(), otomatis = true; }, 1400);
+  }, 4200);
+
+  // ---- demo musik ----
+  var pm = new Pulau($('#pulauMusik')), mode = 'lirik', im = 0;
+  pm.tampil('musik', { m: mode, i: 0 });
+  if (!diam) setInterval(function () { if (mode === 'lirik') { im = (im + 1) % LIRIK.length; pm.tampil('musik', { m: mode, i: im }); } }, 2600);
+  document.querySelectorAll('#pilihMusik button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.dataset.m;
+      document.querySelectorAll('#pilihMusik button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      pm.tampil('musik', { m: mode, i: im });
+    });
+  });
+})();
+</script>
+</body>
+</html>
