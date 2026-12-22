@@ -26,6 +26,7 @@ Ambang Island mengubah lubang kamera jadi pulau yang hidup: panggilan, pesan yan
 - **Kabar HP**: Wi-Fi, headset Bluetooth, baterai, mode pesawat, hemat baterai, senter.
 - **Gembok layar kunci**, **pulau idle** dengan dashboard, dan **jendela mengambang** (tarik pulau ke bawah).
 - Pengaturan khusus WhatsApp, Instagram, dan aplikasi chat lain.
+- **Update dari dalam aplikasi**: versi baru ditawarkan saat aplikasi dibuka.
 
 ## Unduh
 
@@ -38,7 +39,7 @@ Android biasanya memperingatkan aplikasi dari luar Play Store, terutama yang mem
 
 ## Privasi
 
-Tidak ada izin internet. Isi notifikasi hanya dipakai di memori untuk menggambar pulau, tidak ditulis ke log dan tidak disimpan. Izin yang dipakai: akses notifikasi, notifikasi, tampil di atas aplikasi lain, dan aksesibilitas (hanya supaya tetap jalan dan untuk gembok layar kunci; isi layar tidak dibaca).
+Isi notifikasi hanya dipakai di memori untuk menggambar pulau, tidak ditulis ke log, tidak disimpan, dan tidak dikirim ke mana pun. Internet hanya untuk cek dan unduh pembaruan dari GitHub (bisa dimatikan). Izin yang dipakai: akses notifikasi, notifikasi, tampil di atas aplikasi lain, internet dan memasang aplikasi (untuk pembaruan), dan aksesibilitas (hanya supaya tetap jalan, gembok layar kunci, dan pulau di atas bilah status; isi layar tidak dibaca).
 
 ## Catatan
 
