@@ -2,3 +2,5 @@ Thumbs.db
 .DS_Store
 *.apk
 preview.html
+.vercel
+.env*
