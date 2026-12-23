@@ -13,7 +13,7 @@
 <link rel="icon" href="images/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@700&display=swap" rel="stylesheet" />
 <script>
   (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
     if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -279,9 +279,67 @@ footer a { color: var(--ink-2); }
   .hero .aura i, .btn-main::after { animation: none; }
   .js .muncul { opacity: 1; transform: none; transition: none; }
 }
+
+/* wallpaper doodle: maskot orisinal "Si Ngambang" di pulau apung */
+.doodle-wp { position: absolute; left: 0; right: 0; bottom: 24px; width: 100%; height: auto; pointer-events: none; }
+.doodle-wp * { transform-box: fill-box; }
+.wp-apung { animation: apung 4.2s ease-in-out infinite; }
+.wp-bayang { transform-origin: center; animation: bayang 4.2s ease-in-out infinite; opacity: .55; }
+.wp-mata { transform-origin: center; animation: kedipMata 5s infinite; }
+.wp-lambai { transform-origin: 0% 100%; animation: lambai 1.6s ease-in-out infinite; }
+.wp-tunas { transform-origin: 50% 100%; animation: goyang 3s ease-in-out infinite; }
+.wp-kelapa { transform-origin: 50% 100%; animation: goyang 5s ease-in-out infinite; }
+.kedip { animation: kelip 2.6s ease-in-out infinite; }
+.kedip.k2 { animation-delay: -.9s; } .kedip.k3 { animation-delay: -1.7s; }
+.awan { animation: geserAwan 9s ease-in-out infinite alternate; } .awan.a2 { animation-duration: 12s; }
+.wp-catatan { font: 700 15px "Caveat", "Comic Sans MS", cursive; transform-origin: center; animation: kelip 2.6s ease-in-out infinite; }
+@keyframes apung { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes bayang { 0%, 100% { transform: scaleX(1); opacity: .55; } 50% { transform: scaleX(.82); opacity: .35; } }
+@keyframes kedipMata { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes lambai { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-18deg); } }
+@keyframes goyang { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes kelip { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes geserAwan { from { transform: translateX(-6px); } to { transform: translateX(8px); } }
+.layar { background: radial-gradient(120% 70% at 50% 100%, #1b5a55 0%, #123735 55%, #0b2624 100%); }
+
+/* bentuk doodle yang ikut digulir, seperti di porto */
+.bentuk-gulir { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; transition: opacity .4s; }
+.bentuk { position: absolute; display: block; will-change: transform; color: var(--muted); opacity: .55; }
+.bentuk svg { display: block; width: 100%; height: 100%; }
+.bentuk--aksen { color: var(--acc-line); opacity: .8; }
+.b1 { top: 14%; left: 4%; width: 120px; height: 24px; }
+.b2 { top: 30%; right: 6%; width: 44px; height: 44px; }
+.b3 { top: 52%; left: 7%; width: 58px; height: 22px; }
+.b4 { top: 66%; right: 12%; width: 46px; height: 46px; }
+.b5 { top: 80%; left: 40%; width: 40px; height: 40px; }
+.b6 { top: 42%; left: 46%; width: 30px; height: 30px; }
+.b7 { top: 88%; right: 30%; width: 64px; height: 64px; }
+.b8 { top: 8%; right: 34%; width: 36px; height: 36px; }
+main, footer { position: relative; z-index: 1; }
+main > section:not(.hero) { background: transparent; }
+@media (max-width: 760px) { .b3, .b6, .b7, .b8 { display: none; } .bentuk-gulir { opacity: .7; } }
+/* ikon fitur digambar seperti pena saat muncul */
+.js .fitur .ik svg path, .js .fitur .ik svg circle, .js .fitur .ik svg rect { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease) .15s; }
+.js .fitur article.terlihat .ik svg path, .js .fitur article.terlihat .ik svg circle, .js .fitur article.terlihat .ik svg rect { stroke-dashoffset: 0; }
+.fitur .ik { transition: transform .35s var(--spring), border-color .2s; }
+.fitur article:hover .ik { transform: rotate(-6deg) scale(1.08); border-color: var(--acc-line); }
+@media (prefers-reduced-motion: reduce) {
+  .doodle-wp *, .wp-apung, .wp-bayang { animation: none !important; }
+  .js .fitur .ik svg path, .js .fitur .ik svg circle, .js .fitur .ik svg rect { stroke-dasharray: none; transition: none; }
+}
 </style>
 </head>
 <body>
+<div class="bentuk-gulir" aria-hidden="true">
+  <span class="bentuk bentuk--aksen b1" data-laju="0.3" data-dalam="24"><svg viewBox="0 0 120 24"><path d="M2 14C12 2 22 2 30 12S48 24 58 12 78 0 88 12s20 12 30-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+  <span class="bentuk b2" data-laju="0.55" data-putar="0.12" data-dalam="-40"><svg viewBox="0 0 40 40"><path d="M20 3v34M5.3 11.5l29.4 17M5.3 28.5l29.4-17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+  <span class="bentuk bentuk--aksen b3" data-laju="0.4" data-dalam="30"><svg viewBox="0 0 58 22"><rect x="2" y="2" width="54" height="18" rx="9" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="11" r="3.5" fill="currentColor"/></svg></span>
+  <span class="bentuk b4" data-laju="0.5" data-putar="-0.08" data-dalam="-50"><svg viewBox="0 0 46 46"><path d="M8 8h30v22H18l-10 8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+  <span class="bentuk b5" data-laju="0.65" data-putar="0.1" data-dalam="40"><svg viewBox="0 0 40 40"><path d="M15 30V9l18-4v21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="30" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="29" cy="26" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+  <span class="bentuk bentuk--aksen b6" data-laju="0.7" data-dalam="60"><svg viewBox="0 0 30 30"><path d="M22 4a12 12 0 1 0 4 18A10 10 0 0 1 22 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+  <span class="bentuk b7" data-laju="0.35" data-putar="0.05" data-dalam="28"><svg viewBox="0 0 64 64"><path d="M6 58A52 52 0 0 1 58 6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/></svg></span>
+  <span class="bentuk b8" data-laju="0.45" data-putar="-0.1" data-dalam="-30"><svg viewBox="0 0 36 36"><path d="M18 4c-6 8-10 13-10 18a10 10 0 0 0 20 0c0-5-4-10-10-18z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+</div>
 <a class="sr" href="#isi">Lewati ke isi</a>
 
 <header>
@@ -322,6 +380,59 @@ footer a { color: var(--ink-2); }
     <div class="panggung">
       <div class="hp">
         <div class="layar">
+          <svg class="doodle-wp" viewBox="0 0 280 330" aria-hidden="true">
+            <g class="wp-bintang" fill="none" stroke="#8ff0bd" stroke-width="2" stroke-linecap="round">
+              <path class="kedip k1" d="M34 40v12M28 46h12" />
+              <path class="kedip k2" d="M238 28v10M233 33h10" />
+              <path class="kedip k3" d="M222 120c2 6 4 8 10 10-6 2-8 4-10 10-2-6-4-8-10-10 6-2 8-4 10-10z" />
+              <path class="kedip k1" d="M52 150c1.5 4.5 3 6 7.5 7.5-4.5 1.5-6 3-7.5 7.5-1.5-4.5-3-6-7.5-7.5 4.5-1.5 6-3 7.5-7.5z" />
+              <circle class="kedip k2" cx="250" cy="84" r="2.2" fill="#8ff0bd" stroke="none" />
+              <circle class="kedip k3" cx="22" cy="104" r="1.8" fill="#8ff0bd" stroke="none" />
+              <path class="awan" d="M30 230c-6 0-9-8-2-11 1-8 12-9 15-3 5-4 13 0 11 6 6 1 5 8-1 8z" stroke="#2f7f78" />
+              <path class="awan a2" d="M214 210c-5 0-7-6-2-8 1-6 9-7 11-2 4-3 10 0 8 5 5 1 4 6-1 6z" stroke="#2f7f78" />
+            </g>
+            <ellipse class="wp-bayang" cx="140" cy="312" rx="62" ry="7" fill="#06201e" />
+            <g class="wp-apung">
+              <!-- pulau batu -->
+              <path d="M70 244c20-8 120-9 140 0 4 2 3 6-1 9-14 24-34 46-56 52-10 3-20 2-30-4-18-12-34-32-50-49-5-4-6-6-3-8z" fill="#0f514c" stroke="#04211d" stroke-width="3" stroke-linejoin="round" />
+              <path d="M96 266c8 10 16 18 26 24M150 270c6 8 10 14 12 22" fill="none" stroke="#04211d" stroke-width="2" stroke-linecap="round" opacity=".55" />
+              <path d="M66 246c22-12 126-13 148-1-6 6-18 5-24 3-8 6-18 2-24 0-8 6-20 4-26 0-8 5-18 4-24 0-10 5-22 4-26 0-8 4-18 3-24-2z" fill="#5fe093" stroke="#04211d" stroke-width="3" stroke-linejoin="round" />
+              <!-- pohon kelapa kecil -->
+              <g class="wp-kelapa">
+                <path d="M196 242c2-18 0-34-6-48" fill="none" stroke="#04211d" stroke-width="5" stroke-linecap="round" />
+                <path d="M196 242c2-18 0-34-6-48" fill="none" stroke="#c99a5b" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M190 194c-10-8-24-8-32 0 10-2 20 0 32 0zM190 194c6-12 18-16 30-12-10 2-20 6-30 12zM190 194c12-4 24 0 30 10-10-6-20-8-30-10zM190 194c-4-10-2-20 6-26-4 8-6 16-6 26z" fill="#3fbf7a" stroke="#04211d" stroke-width="2.4" stroke-linejoin="round" />
+              </g>
+              <!-- maskot Si Ngambang -->
+              <g class="wp-maskot">
+                <path class="wp-tunas" d="M128 156c-2-10 0-18 6-24M134 132c-10-2-16 2-18 8 8 2 14 0 18-8zM134 132c8-6 16-4 20 2-8 4-14 4-20-2z" fill="#3fbf7a" stroke="#04211d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+                <path d="M86 214c-6-36 18-62 50-62 34 0 56 26 50 62-3 18-24 30-50 30s-47-12-50-30z" fill="#5fe093" stroke="#04211d" stroke-width="3.2" stroke-linejoin="round" />
+                <path d="M100 190c4-14 16-24 30-26" fill="none" stroke="#c4ffdf" stroke-width="3" stroke-linecap="round" opacity=".8" />
+                <g class="wp-mata">
+                  <ellipse cx="118" cy="196" rx="9" ry="11" fill="#fff" stroke="#04211d" stroke-width="2.4" />
+                  <ellipse cx="154" cy="196" rx="9" ry="11" fill="#fff" stroke="#04211d" stroke-width="2.4" />
+                  <circle class="wp-pupil" cx="120" cy="198" r="4.6" fill="#04211d" />
+                  <circle class="wp-pupil" cx="156" cy="198" r="4.6" fill="#04211d" />
+                  <circle cx="122" cy="195" r="1.5" fill="#fff" />
+                  <circle cx="158" cy="195" r="1.5" fill="#fff" />
+                </g>
+                <ellipse cx="104" cy="214" rx="6" ry="3.5" fill="#ff8fab" opacity=".7" />
+                <ellipse cx="168" cy="214" rx="6" ry="3.5" fill="#ff8fab" opacity=".7" />
+                <path d="M126 214c5 7 15 7 20 0" fill="none" stroke="#04211d" stroke-width="2.6" stroke-linecap="round" />
+                <!-- tangan kiri memegang HP mini dengan pulau di atasnya -->
+                <path d="M92 222c-8 4-12 10-10 16" fill="none" stroke="#04211d" stroke-width="3" stroke-linecap="round" />
+                <rect x="70" y="226" width="16" height="26" rx="4" fill="#0b0c0c" stroke="#04211d" stroke-width="2" transform="rotate(-12 78 239)" />
+                <rect x="74" y="229" width="8" height="3" rx="1.5" fill="#5fe093" transform="rotate(-12 78 239)" />
+                <!-- tangan kanan melambai -->
+                <g class="wp-lambai">
+                  <path d="M182 208c10-6 16-16 16-26" fill="none" stroke="#04211d" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="198" cy="179" r="6" fill="#5fe093" stroke="#04211d" stroke-width="2.6" />
+                </g>
+                <path d="M118 242c0 6-2 8-6 9M154 242c0 6 2 8 6 9" fill="none" stroke="#04211d" stroke-width="3" stroke-linecap="round" />
+              </g>
+            </g>
+            <text class="wp-catatan" x="214" y="166" fill="#8ff0bd">halo!</text>
+          </svg>
           <div class="status" aria-hidden="true"><span data-jam>09.41</span><span>
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 18.5a1.8 1.8 0 1 0 0 .01zM2 8.8a14.5 14.5 0 0 1 20 0l-1.6 1.7a12.2 12.2 0 0 0-16.8 0zm3.4 3.5a9.6 9.6 0 0 1 13.2 0L17 14a7.3 7.3 0 0 0-10 0z"/></svg>
             <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="17" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="9" width="11" height="6" rx="1"/><rect x="20" y="10" width="2" height="4" rx="1"/></svg>
@@ -695,6 +806,7 @@ footer a { color: var(--ink-2); }
   // Isi halaman muncul bergantian saat digulir.
   var target = document.querySelectorAll('main section:not(.hero) .kepala, main section:not(.hero) .wrap > h2, .fitur article, .galeri figure, .tanya details, .baru li');
   if (!diam && 'IntersectionObserver' in window) {
+    Array.prototype.forEach.call(document.querySelectorAll('.fitur .ik svg path, .fitur .ik svg circle, .fitur .ik svg rect'), function (e) { e.setAttribute('pathLength', '1'); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('terlihat'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
@@ -765,6 +877,44 @@ footer a { color: var(--ink-2); }
   document.addEventListener('visibilitychange', atur);
   var tunda; window.addEventListener('resize', function () { clearTimeout(tunda); tunda = setTimeout(ukur, 150); });
   ukur(); atur();
+})();
+</script>
+<script>
+/* Bentuk doodle ikut digulir dan kursor (dari porto): naik dengan laju masing-masing lalu berputar ulang,
+   sedikit berputar mengikuti kecepatan gulir. Berhenti saat tab disembunyikan; diam bila "kurangi gerakan". */
+(function () {
+  var els = document.querySelectorAll('.bentuk-gulir .bentuk');
+  if (!els.length) return;
+  var diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vh = innerHeight, sy = scrollY, lalu = sy, laju = 0, b = [], p = { x: 0, y: 0, tx: 0, ty: 0 };
+  function ukur() {
+    vh = innerHeight; b = [];
+    els.forEach(function (el, i) {
+      el.style.transform = 'none';
+      if (el.offsetParent === null) return;
+      b.push({ el: el, y0: el.offsetTop, uk: Math.max(el.offsetWidth, el.offsetHeight),
+        laju: +el.dataset.laju || .2, putar: +el.dataset.putar || 0, dalam: +el.dataset.dalam || 0, fase: i * 1.7 });
+    });
+  }
+  function gambar(t) {
+    p.x += (p.tx - p.x) * .08; p.y += (p.ty - p.y) * .08;
+    laju += ((sy - lalu) - laju) * .12; lalu = sy;
+    var d = (t || 0) / 1000;
+    b.forEach(function (s) {
+      var r = vh + s.uk * 2, y = s.y0 - sy * s.laju + s.uk;
+      y = ((y % r) + r) % r - s.uk - s.y0;
+      var ap = diam ? 0 : Math.sin(d * .8 + s.fase) * 10;
+      var rot = sy * s.putar + (s.putar ? laju * .6 : 0);
+      var sk = 1 + Math.min(Math.abs(laju) * .004, .15) * (s.putar ? 1 : 0);
+      s.el.style.transform = 'translate3d(' + (p.x * s.dalam).toFixed(1) + 'px,' + (y + p.y * s.dalam + ap).toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg) scale(' + sk.toFixed(3) + ')';
+    });
+  }
+  function putaran(t) { if (!document.hidden) gambar(t); requestAnimationFrame(putaran); }
+  addEventListener('scroll', function () { sy = scrollY; if (diam) gambar(0); }, { passive: true });
+  addEventListener('pointermove', function (e) { p.tx = e.clientX / innerWidth - .5; p.ty = e.clientY / innerHeight - .5; });
+  var tunda; addEventListener('resize', function () { clearTimeout(tunda); tunda = setTimeout(function () { ukur(); gambar(0); }, 150); });
+  ukur(); gambar(0);
+  if (!diam) requestAnimationFrame(putaran);
 })();
 </script>
 <script src="lightbox.js" defer></script>
