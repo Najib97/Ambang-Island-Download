@@ -280,15 +280,24 @@ footer a { color: var(--ink-2); }
   .js .muncul { opacity: 1; transform: none; transition: none; }
 }
 
-/* wallpaper doodle: maskot orisinal "Si Ngambang" di pulau apung */
+/* wallpaper doodle: tokoh orisinal "Raja Ambang" (raja jahat karikatur berjubah, wajah terbuka) di singgasana pulau apung */
 .doodle-wp { position: absolute; left: 0; right: 0; bottom: 24px; width: 100%; height: auto; pointer-events: none; }
 .doodle-wp * { transform-box: fill-box; }
 .wp-apung { animation: apung 4.2s ease-in-out infinite; }
 .wp-bayang { transform-origin: center; animation: bayang 4.2s ease-in-out infinite; opacity: .55; }
 .wp-mata { transform-origin: center; animation: kedipMata 5s infinite; }
-.wp-lambai { transform-origin: 0% 100%; animation: lambai 1.6s ease-in-out infinite; }
-.wp-tunas { transform-origin: 50% 100%; animation: goyang 3s ease-in-out infinite; }
-.wp-kelapa { transform-origin: 50% 100%; animation: goyang 5s ease-in-out infinite; }
+.wp-lambai { transform-origin: 0% 100%; animation: lambai 2.4s ease-in-out infinite; }
+.wp-raja { transform-origin: 50% 100%; animation: tawa 2.4s ease-in-out infinite; }
+.wp-kepala { transform-origin: 50% 100%; animation: angguk 2.4s ease-in-out infinite; }
+.wp-jubah { transform-origin: 50% 0%; animation: kibar 1.8s ease-in-out infinite; }
+.wp-petir { transform-origin: center; animation: petir 2.4s steps(1) infinite; }
+.wp-inti { animation: kelip 1.2s ease-in-out infinite; }
+.wp-tawa { transform-origin: center; animation: mulut 2.4s ease-in-out infinite; }
+@keyframes tawa { 0%, 100% { transform: translateY(0); } 10%, 30%, 50% { transform: translateY(-3px); } 20%, 40% { transform: translateY(0); } }
+@keyframes angguk { 0%, 60%, 100% { transform: rotate(0); } 15%, 45% { transform: rotate(-4deg); } 30% { transform: rotate(4deg); } }
+@keyframes kibar { 0%, 100% { transform: skewX(0) scaleY(1); } 50% { transform: skewX(-5deg) scaleY(1.03); } }
+@keyframes petir { 0%, 55% { opacity: 0; } 56%, 62% { opacity: 1; } 63%, 70% { opacity: 0; } 71%, 78% { opacity: 1; } 79%, 100% { opacity: 0; } }
+@keyframes mulut { 0%, 60%, 100% { transform: scaleY(1); } 15%, 45% { transform: scaleY(1.8); } }
 .kedip { animation: kelip 2.6s ease-in-out infinite; }
 .kedip.k2 { animation-delay: -.9s; } .kedip.k3 { animation-delay: -1.7s; }
 .awan { animation: geserAwan 9s ease-in-out infinite alternate; } .awan.a2 { animation-duration: 12s; }
@@ -296,7 +305,7 @@ footer a { color: var(--ink-2); }
 @keyframes apung { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 @keyframes bayang { 0%, 100% { transform: scaleX(1); opacity: .55; } 50% { transform: scaleX(.82); opacity: .35; } }
 @keyframes kedipMata { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-@keyframes lambai { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-18deg); } }
+@keyframes lambai { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-10deg); } }
 @keyframes goyang { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes kelip { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
 @keyframes geserAwan { from { transform: translateX(-6px); } to { transform: translateX(8px); } }
@@ -397,41 +406,58 @@ main > section:not(.hero) { background: transparent; }
               <path d="M70 244c20-8 120-9 140 0 4 2 3 6-1 9-14 24-34 46-56 52-10 3-20 2-30-4-18-12-34-32-50-49-5-4-6-6-3-8z" fill="#0f514c" stroke="#04211d" stroke-width="3" stroke-linejoin="round" />
               <path d="M96 266c8 10 16 18 26 24M150 270c6 8 10 14 12 22" fill="none" stroke="#04211d" stroke-width="2" stroke-linecap="round" opacity=".55" />
               <path d="M66 246c22-12 126-13 148-1-6 6-18 5-24 3-8 6-18 2-24 0-8 6-20 4-26 0-8 5-18 4-24 0-10 5-22 4-26 0-8 4-18 3-24-2z" fill="#5fe093" stroke="#04211d" stroke-width="3" stroke-linejoin="round" />
-              <!-- pohon kelapa kecil -->
-              <g class="wp-kelapa">
-                <path d="M196 242c2-18 0-34-6-48" fill="none" stroke="#04211d" stroke-width="5" stroke-linecap="round" />
-                <path d="M196 242c2-18 0-34-6-48" fill="none" stroke="#c99a5b" stroke-width="2.6" stroke-linecap="round" />
-                <path d="M190 194c-10-8-24-8-32 0 10-2 20 0 32 0zM190 194c6-12 18-16 30-12-10 2-20 6-30 12zM190 194c12-4 24 0 30 10-10-6-20-8-30-10zM190 194c-4-10-2-20 6-26-4 8-6 16-6 26z" fill="#3fbf7a" stroke="#04211d" stroke-width="2.4" stroke-linejoin="round" />
-              </g>
-              <!-- maskot Si Ngambang -->
-              <g class="wp-maskot">
-                <path class="wp-tunas" d="M128 156c-2-10 0-18 6-24M134 132c-10-2-16 2-18 8 8 2 14 0 18-8zM134 132c8-6 16-4 20 2-8 4-14 4-20-2z" fill="#3fbf7a" stroke="#04211d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
-                <path d="M86 214c-6-36 18-62 50-62 34 0 56 26 50 62-3 18-24 30-50 30s-47-12-50-30z" fill="#5fe093" stroke="#04211d" stroke-width="3.2" stroke-linejoin="round" />
-                <path d="M100 190c4-14 16-24 30-26" fill="none" stroke="#c4ffdf" stroke-width="3" stroke-linecap="round" opacity=".8" />
-                <g class="wp-mata">
-                  <ellipse cx="118" cy="196" rx="9" ry="11" fill="#fff" stroke="#04211d" stroke-width="2.4" />
-                  <ellipse cx="154" cy="196" rx="9" ry="11" fill="#fff" stroke="#04211d" stroke-width="2.4" />
-                  <circle class="wp-pupil" cx="120" cy="198" r="4.6" fill="#04211d" />
-                  <circle class="wp-pupil" cx="156" cy="198" r="4.6" fill="#04211d" />
-                  <circle cx="122" cy="195" r="1.5" fill="#fff" />
-                  <circle cx="158" cy="195" r="1.5" fill="#fff" />
+              <!-- singgasana batu -->
+              <path d="M96 246v-66c0-10 8-16 18-16h52c10 0 18 6 18 16v66" fill="#0b3f3b" stroke="#04211d" stroke-width="3" stroke-linejoin="round" />
+              <path d="M108 172l8-10 8 10 8-10 8 10 8-10 8 10 8-10 8 10" fill="none" stroke="#04211d" stroke-width="2.4" stroke-linejoin="round" opacity=".6" />
+              <!-- Raja Ambang: raja jahat karikatur berjubah, tokoh orisinal (wajah terbuka, tanpa topeng/tudung) -->
+              <g class="wp-raja">
+                <!-- jubah berkerah tinggi -->
+                <path class="wp-jubah" d="M106 196c-12 18-18 36-20 52 14 4 30 2 40-2l14 2 14-2c10 4 26 6 40 2-2-16-8-34-20-52z" fill="#123f5c" stroke="#04211d" stroke-width="3" stroke-linejoin="round" />
+                <path d="M110 204c-6 14-10 28-12 40M170 204c6 14 10 28 12 40" fill="none" stroke="#5fe093" stroke-width="2" stroke-linecap="round" opacity=".7" />
+                <path d="M108 194c-6-10-6-22 0-30 8 6 14 14 16 24zM172 194c6-10 6-22 0-30-8 6-14 14-16 24z" fill="#1a5a80" stroke="#04211d" stroke-width="2.6" stroke-linejoin="round" />
+                <!-- badan: baju hitam bersulam hijau -->
+                <path d="M114 200c0-10 12-16 26-16s26 6 26 16v28c0 9-12 16-26 16s-26-7-26-16z" fill="#16191a" stroke="#04211d" stroke-width="3" stroke-linejoin="round" />
+                <path d="M140 186v56M128 200l12 10 12-10" fill="none" stroke="#5fe093" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle class="wp-inti" cx="140" cy="214" r="3" fill="#5fe093" />
+                <!-- kepala -->
+                <g class="wp-kepala">
+                  <path d="M132 178h16v10h-16z" fill="#e8b48a" stroke="#04211d" stroke-width="2.4" />
+                  <ellipse cx="140" cy="160" rx="24" ry="27" fill="#f1c39c" stroke="#04211d" stroke-width="3" />
+                  <ellipse cx="116" cy="162" rx="4" ry="6" fill="#e8b48a" stroke="#04211d" stroke-width="2.2" />
+                  <ellipse cx="164" cy="162" rx="4" ry="6" fill="#e8b48a" stroke="#04211d" stroke-width="2.2" />
+                  <!-- rambut licin dengan ujung lancip di dahi -->
+                  <path d="M116 156c-2-16 8-28 24-28s26 12 24 28c-6-6-12-8-18-8l-6 8-6-8c-6 0-12 2-18 8z" fill="#141617" stroke="#04211d" stroke-width="2.6" stroke-linejoin="round" />
+                  <!-- alis tajam dan mata licik -->
+                  <path d="M126 152l10 4M154 152l-10 4" stroke="#04211d" stroke-width="3" stroke-linecap="round" />
+                  <g class="wp-mata">
+                    <path d="M127 160c3-2 6-2 9 0-3 2-6 2-9 0z" fill="#04211d" />
+                    <path d="M144 160c3-2 6-2 9 0-3 2-6 2-9 0z" fill="#04211d" />
+                  </g>
+                  <path d="M140 160c-2 6-3 9 1 10" fill="none" stroke="#04211d" stroke-width="2" stroke-linecap="round" />
+                  <!-- senyum lebar tertawa -->
+                  <path class="wp-tawa" d="M130 176c4 6 16 6 20 0z" fill="#7a1f2b" stroke="#04211d" stroke-width="2.2" stroke-linejoin="round" />
+                  <!-- kumis melintir dan janggut lancip -->
+                  <path d="M140 172c-6-3-12-2-16 2-2 2-4 1-4-1M140 172c6-3 12-2 16 2 2 2 4 1 4-1" fill="none" stroke="#141617" stroke-width="3" stroke-linecap="round" />
+                  <path d="M134 184l6 12 6-12z" fill="#141617" stroke="#04211d" stroke-width="1.8" stroke-linejoin="round" />
+                  <!-- mahkota kecil -->
+                  <path d="M126 134l3-12 6 7 5-10 5 10 6-7 3 12z" fill="#f6c863" stroke="#04211d" stroke-width="2.4" stroke-linejoin="round" />
+                  <circle cx="140" cy="128" r="2.2" fill="#5fe093" />
                 </g>
-                <ellipse cx="104" cy="214" rx="6" ry="3.5" fill="#ff8fab" opacity=".7" />
-                <ellipse cx="168" cy="214" rx="6" ry="3.5" fill="#ff8fab" opacity=".7" />
-                <path d="M126 214c5 7 15 7 20 0" fill="none" stroke="#04211d" stroke-width="2.6" stroke-linecap="round" />
-                <!-- tangan kiri memegang HP mini dengan pulau di atasnya -->
-                <path d="M92 222c-8 4-12 10-10 16" fill="none" stroke="#04211d" stroke-width="3" stroke-linecap="round" />
-                <rect x="70" y="226" width="16" height="26" rx="4" fill="#0b0c0c" stroke="#04211d" stroke-width="2" transform="rotate(-12 78 239)" />
-                <rect x="74" y="229" width="8" height="3" rx="1.5" fill="#5fe093" transform="rotate(-12 78 239)" />
-                <!-- tangan kanan melambai -->
+                <!-- tangan memegang tongkat bola hijau -->
                 <g class="wp-lambai">
-                  <path d="M182 208c10-6 16-16 16-26" fill="none" stroke="#04211d" stroke-width="3.2" stroke-linecap="round" />
-                  <circle cx="198" cy="179" r="6" fill="#5fe093" stroke="#04211d" stroke-width="2.6" />
+                  <path d="M166 206c8-4 14-12 16-22" fill="none" stroke="#04211d" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M190 236l-8-62" stroke="#04211d" stroke-width="4" stroke-linecap="round" />
+                  <path d="M190 236l-8-62" stroke="#c99a5b" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="182" cy="168" r="8" fill="#5fe093" stroke="#04211d" stroke-width="2.4" />
+                  <circle cx="179" cy="165" r="2.5" fill="#e6fff1" />
+                  <path class="wp-petir" d="M190 148l-8 10h6l-4 10 10-13h-6l4-7z" fill="#f6ff7a" stroke="#04211d" stroke-width="1.8" stroke-linejoin="round" />
+                  <circle cx="183" cy="186" r="5" fill="#f1c39c" stroke="#04211d" stroke-width="2.2" />
                 </g>
-                <path d="M118 242c0 6-2 8-6 9M154 242c0 6 2 8 6 9" fill="none" stroke="#04211d" stroke-width="3" stroke-linecap="round" />
+                <path d="M114 206c-8 6-10 14-8 22" fill="none" stroke="#04211d" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="106" cy="230" r="5" fill="#f1c39c" stroke="#04211d" stroke-width="2.2" />
               </g>
             </g>
-            <text class="wp-catatan" x="214" y="166" fill="#8ff0bd">halo!</text>
+            <text class="wp-catatan" x="38" y="128" fill="#8ff0bd">hahaha!</text>
           </svg>
           <div class="status" aria-hidden="true"><span data-jam>09.41</span><span>
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 18.5a1.8 1.8 0 1 0 0 .01zM2 8.8a14.5 14.5 0 0 1 20 0l-1.6 1.7a12.2 12.2 0 0 0-16.8 0zm3.4 3.5a9.6 9.6 0 0 1 13.2 0L17 14a7.3 7.3 0 0 0-10 0z"/></svg>
