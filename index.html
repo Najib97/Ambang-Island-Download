@@ -21,7 +21,8 @@
 </script>
 <style>
 /* Ambang Island · landing
-   Pola: App Store Style Landing. Gaya: Minimalism & Swiss (grid, satu aksen, tanpa gradasi atau bayangan).
+   Pola: App Store Style Landing. Gaya: Minimalism & Swiss (grid, satu aksen), dengan hero berpartikel dan aura
+   hijau-laut-ungu seperti logo, serta isi yang muncul saat digulir (mati bila "kurangi gerakan").
    Huruf: Outfit (judul) + Work Sans (isi), JetBrains Mono untuk data. */
 :root, :root[data-theme="light"] {
   --bg: #f4f4f0; --surface: #ffffff; --sunk: #e9e9e3;
@@ -257,6 +258,27 @@ footer a { color: var(--ink-2); }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* partikel dan aura hero */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero .aura { position: absolute; inset: -20% -10%; z-index: -2; pointer-events: none; filter: blur(60px); opacity: .55; }
+.hero .aura i { position: absolute; border-radius: 50%; animation: aura 18s ease-in-out infinite alternate; }
+.hero .aura i:nth-child(1) { width: 42vmax; height: 42vmax; right: 2%; top: 4%; background: radial-gradient(circle, rgba(95,224,147,.55), transparent 65%); }
+.hero .aura i:nth-child(2) { width: 34vmax; height: 34vmax; right: 22%; top: 38%; background: radial-gradient(circle, rgba(25,183,176,.45), transparent 65%); animation-duration: 22s; animation-delay: -6s; }
+.hero .aura i:nth-child(3) { width: 30vmax; height: 30vmax; right: -6%; top: 46%; background: radial-gradient(circle, rgba(123,92,255,.40), transparent 65%); animation-duration: 26s; animation-delay: -12s; }
+:root[data-theme="light"] .hero .aura { opacity: .35; }
+@keyframes aura { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-6%, 4%) scale(1.12); } 100% { transform: translate(5%, -5%) scale(.94); } }
+#partikel { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.hp { box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 30px 80px -20px rgba(95,224,147,.35), 0 0 120px -30px rgba(123,92,255,.35); }
+.btn-main { position: relative; overflow: hidden; }
+.btn-main::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-18deg); animation: kilau 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes kilau { 0%, 62% { left: -60%; } 100% { left: 130%; } }
+.js .muncul { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .muncul.terlihat { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero .aura i, .btn-main::after { animation: none; }
+  .js .muncul { opacity: 1; transform: none; transition: none; }
+}
 </style>
 </head>
 <body>
@@ -280,9 +302,11 @@ footer a { color: var(--ink-2); }
 
 <main id="isi">
 <section class="hero" aria-labelledby="judul">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="partikel" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <p class="versi">Versi <b>0.5.2</b> · Android 10 ke atas · Gratis</p>
+      <p class="versi">Versi <b>0.5.3</b> · Android 10 ke atas · Gratis</p>
       <h1 id="judul">Lubang kamera yang ikut bekerja.</h1>
       <p class="lead">Panggilan, pesan yang bisa langsung dibalas, musik dengan lirik, dan kabar HP muncul di sekitar lubang kamera. Di HyperOS, Ambang Island memakai Hyper Island asli, jadi bilah status ikut bergeser.</p>
       <div class="cta">
@@ -436,7 +460,7 @@ footer a { color: var(--ink-2); }
 <section id="unduh" aria-labelledby="h-unduh">
   <div class="wrap">
     <div class="kepala">
-      <h2 id="h-unduh">Unduh Ambang Island 0.5.2</h2>
+      <h2 id="h-unduh">Unduh Ambang Island 0.5.3</h2>
       <p>Gratis, untuk Android 10 ke atas. Setelah terpasang, versi berikutnya cukup diperbarui dari dalam aplikasi.</p>
     </div>
     <div class="unduh">
@@ -471,8 +495,9 @@ footer a { color: var(--ink-2); }
 
 <section aria-labelledby="h-baru">
   <div class="wrap baru">
-    <h2 id="h-baru">Yang baru di 0.5.2</h2>
+    <h2 id="h-baru">Yang baru di 0.5.3</h2>
     <ul>
+      <li><b>Kompas kiblat.</b> Di dashboard, piringan berputar halus dan berpendar saat HP menghadap kiblat.</li>
       <li><b>Jeda Aksesibilitas untuk m-banking.</b> Satu ketukan dari tab Izin atau dashboard bila aplikasi bank menolak jalan.</li>
       <li><b>Hitung mundur sholat.</b> Cincin emas menipis di pulau menjelang waktu sholat, berdenyut di menit terakhir.</li>
       <li><b>Mode Ramadan.</b> Imsak dan hitung mundur berbuka 30 menit, otomatis menyala selama Ramadan.</li>
@@ -657,6 +682,89 @@ footer a { color: var(--ink-2); }
       pm.tampil('musik', { m: mode, i: im });
     });
   });
+})();
+</script>
+<script>
+/* Partikel hero: titik bercahaya hijau, laut, dan ungu yang mengambang naik pelan, tersambung garis tipis bila dekat,
+   dan menjauh dari kursor/jari. Berhenti saat hero tidak terlihat, tab disembunyikan, atau "kurangi gerakan" aktif. */
+(function () {
+  document.documentElement.classList.add('js');
+  var diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var kanvas = document.getElementById('partikel');
+  var hero = kanvas && kanvas.parentNode;
+  // Isi halaman muncul bergantian saat digulir.
+  var target = document.querySelectorAll('main section:not(.hero) .kepala, main section:not(.hero) .wrap > h2, .fitur article, .galeri figure, .tanya details, .baru li');
+  if (!diam && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('terlihat'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    Array.prototype.forEach.call(target, function (el, i) {
+      el.classList.add('muncul');
+      el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+      io.observe(el);
+    });
+  }
+  if (!kanvas || diam) return;
+  var c = kanvas.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, titik = [], kursor = { x: -9999, y: -9999 }, jalan = false, terlihat = true, lalu = 0;
+  var WARNA = [[95, 224, 147], [25, 183, 176], [123, 92, 255], [95, 224, 147]];
+  function gelap() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function ukur() {
+    var r = hero.getBoundingClientRect();
+    W = r.width; H = r.height;
+    kanvas.width = Math.round(W * dpr); kanvas.height = Math.round(H * dpr);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(110, Math.max(36, W * H / 14000)));
+    titik = [];
+    for (var i = 0; i < n; i++) titik.push(baru(true));
+  }
+  function baru(acak) {
+    return {
+      x: Math.random() * W, y: acak ? Math.random() * H : H + 10,
+      vx: (Math.random() - .5) * .18, vy: -(.12 + Math.random() * .35),
+      r: .8 + Math.random() * 2.2, w: WARNA[(Math.random() * WARNA.length) | 0],
+      f: Math.random() * Math.PI * 2
+    };
+  }
+  function gambar(t) {
+    var dt = Math.min(48, t - (lalu || t)) / 16.7; lalu = t;
+    c.clearRect(0, 0, W, H);
+    var g = gelap(), aTitik = g ? 0.9 : 0.75, aGaris = g ? 0.22 : 0.18;
+    for (var i = 0; i < titik.length; i++) {
+      var p = titik[i];
+      var dx = p.x - kursor.x, dy = p.y - kursor.y, d2 = dx * dx + dy * dy;
+      if (d2 < 16000) { var k = (1 - d2 / 16000) * .9; var dd = Math.sqrt(d2) || 1; p.vx += dx / dd * k * .12; p.vy += dy / dd * k * .12; }
+      p.vx *= .985; p.vy = p.vy * .985 - .004;
+      p.x += (p.vx + Math.sin(t / 1800 + p.f) * .12) * dt; p.y += p.vy * dt;
+      if (p.y < -12 || p.x < -20 || p.x > W + 20) titik[i] = p = baru(false);
+      var kelip = .6 + .4 * Math.sin(t / 700 + p.f * 3);
+      c.beginPath(); c.arc(p.x, p.y, p.r * 3.2, 0, 6.283);
+      c.fillStyle = 'rgba(' + p.w[0] + ',' + p.w[1] + ',' + p.w[2] + ',' + (0.10 * kelip * aTitik) + ')'; c.fill();
+      c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283);
+      c.fillStyle = 'rgba(' + p.w[0] + ',' + p.w[1] + ',' + p.w[2] + ',' + (aTitik * kelip) + ')'; c.fill();
+    }
+    c.lineWidth = 1;
+    for (var a = 0; a < titik.length; a++) for (var b = a + 1; b < titik.length; b++) {
+      var p1 = titik[a], p2 = titik[b], x = p1.x - p2.x, y = p1.y - p2.y, j = x * x + y * y;
+      if (j < 9000) {
+        c.strokeStyle = 'rgba(' + p1.w[0] + ',' + p1.w[1] + ',' + p1.w[2] + ',' + (aGaris * (1 - j / 9000)) + ')';
+        c.beginPath(); c.moveTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.stroke();
+      }
+    }
+    if (jalan) requestAnimationFrame(gambar);
+  }
+  function atur() {
+    var harus = terlihat && !document.hidden;
+    if (harus && !jalan) { jalan = true; lalu = 0; requestAnimationFrame(gambar); }
+    if (!harus) jalan = false;
+  }
+  hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); kursor.x = e.clientX - r.left; kursor.y = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', function () { kursor.x = kursor.y = -9999; });
+  new IntersectionObserver(function (es) { terlihat = es[0].isIntersecting; atur(); }).observe(hero);
+  document.addEventListener('visibilitychange', atur);
+  var tunda; window.addEventListener('resize', function () { clearTimeout(tunda); tunda = setTimeout(ukur, 150); });
+  ukur(); atur();
 })();
 </script>
 <script src="lightbox.js" defer></script>
