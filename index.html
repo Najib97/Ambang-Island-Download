@@ -231,6 +231,14 @@ section { padding: 88px 0; border-bottom: 1px solid var(--rule); }
 .langkah b { display: block; }
 .langkah span { color: var(--ink-2); font-size: 16px; }
 .langkah span b { color: var(--ink); }
+.pasang { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.pasang article { padding: 24px; border-radius: 20px; background: var(--sunk); }
+.pasang h3 { font-size: 19px; margin-bottom: 14px; }
+.pasang ol, .pasang ul { padding-left: 20px; display: grid; gap: 8px; color: var(--ink-2); font-size: 16px; }
+.pasang b { color: var(--ink); font-weight: 600; }
+.pasang p { color: var(--ink-2); font-size: 16px; margin-bottom: 10px; }
+.pasang code { font: 500 14px ui-monospace, monospace; padding: 2px 6px; border-radius: 6px; background: var(--rule); color: var(--ink); white-space: nowrap; }
+.pasang .tegas { margin-top: 22px; font-size: 15px; color: var(--ink-2); }
 .catatan-kecil { margin-top: 24px; padding: 16px 18px; border-radius: 14px; background: var(--sunk); font-size: 15px; color: var(--ink-2); }
 @media (max-width: 860px) { .unduh { grid-template-columns: 1fr; } }
 
@@ -624,9 +632,55 @@ main > section:not(.hero) { background: transparent; }
           <li><span><b>Beri izin</b>Ikuti tab Izin di aplikasi. Aksesibilitas membuatnya tetap jalan.</span></li>
           <li><span><b>Atur pulaunya</b>Pilih aplikasi, warna, panjang, dan isi pulau musik.</span></li>
         </ol>
-        <p class="catatan-kecil">Android biasanya memperingatkan aplikasi dari luar Play Store, apalagi yang meminta akses notifikasi. Kalau versi lengkap tidak bisa dipasang, coba versi Uji dulu.</p>
+        <p class="catatan-kecil">Android biasanya memperingatkan aplikasi dari luar Play Store, apalagi yang meminta akses notifikasi. Kalau diblokir, lihat <a href="#pasang">cara pasang saat diblokir</a>.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="pasang" aria-labelledby="h-pasang">
+  <div class="wrap">
+    <div class="kepala">
+      <h2 id="h-pasang">Kalau pemasangan diblokir</h2>
+      <p>Ambang Island belum ada di Play Store, jadi Android memeriksanya lebih ketat, apalagi versi lengkap yang meminta akses notifikasi. Play Protect tidak perlu dimatikan.</p>
+    </div>
+    <div class="pasang">
+      <article id="pasang-play-protect">
+        <h3>Muncul peringatan Play Protect</h3>
+        <ol>
+          <li>Ketuk <b>Detail lainnya</b> (atau <b>Selengkapnya</b>) di bawah peringatan.</li>
+          <li>Ketuk <b>Tetap instal</b>.</li>
+          <li>Kalau ditawari memindai aplikasi, boleh pilih <b>Pindai</b>, lalu ketuk <b>Instal</b> setelah selesai.</li>
+        </ol>
+      </article>
+      <article id="pasang-tanpa-tombol">
+        <h3>Tidak ada tombol Tetap instal</h3>
+        <p>Di sebagian HP, Android menolak penuh aplikasi dari file yang meminta akses notifikasi. Pilihannya:</p>
+        <ul>
+          <li><b>Versi Uji</b> untuk mencoba tampilannya, tanpa akses notifikasi.</li>
+          <li><b>Versi lengkap lewat komputer (ADB):</b> aktifkan Opsi pengembang (ketuk Nomor bentukan 7 kali), nyalakan Debugging USB, sambungkan kabel, lalu jalankan <code>adb install Ambang-Island.apk</code> dari <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform Tools</a>.</li>
+        </ul>
+      </article>
+      <article id="pasang-setelan-terbatas">
+        <h3>Izin notifikasi atau Aksesibilitas tidak bisa dinyalakan</h3>
+        <p>Android 13 ke atas mengunci izin ini untuk aplikasi dari file (Setelan terbatas).</p>
+        <ol>
+          <li>Coba nyalakan izinnya sekali sampai muncul pesan Setelan terbatas.</li>
+          <li>Buka <b>Setelan → Aplikasi → Ambang Island</b>, ketuk menu <b>⋮</b> di kanan atas, pilih <b>Izinkan setelan terbatas</b>.</li>
+          <li>Kembali ke tab Izin di Ambang Island dan nyalakan lagi.</li>
+        </ol>
+      </article>
+      <article id="pasang-samsung">
+        <h3>Samsung: “Aplikasi tidak terpasang”</h3>
+        <ul>
+          <li><b>Pemblokir Otomatis aktif</b> (One UI 6 ke atas): matikan sementara di Setelan → Keamanan dan privasi → Pemblokir Otomatis, pasang, lalu nyalakan lagi.</li>
+          <li><b>Android di bawah 10, atau Android 32-bit</b> (sebagian Galaxy A kelas pemula): belum didukung.</li>
+          <li><b>Unduhan terputus:</b> hapus file lalu unduh ulang.</li>
+          <li><b>Sudah ada Ambang dari sumber lain:</b> hapus dulu, lalu pasang lagi.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="tegas">Pastikan file diunduh dari halaman ini atau GitHub Najib97. Sidik sertifikatnya ada di bagian Unduh.</p>
   </div>
 </section>
 
@@ -829,7 +883,7 @@ main > section:not(.hero) { background: transparent; }
   var kanvas = document.getElementById('partikel');
   var hero = kanvas && kanvas.parentNode;
   // Isi halaman muncul bergantian saat digulir.
-  var target = document.querySelectorAll('main section:not(.hero) .kepala, main section:not(.hero) .wrap > h2, .fitur article, .galeri figure, .tanya details, .baru li');
+  var target = document.querySelectorAll('main section:not(.hero) .kepala, main section:not(.hero) .wrap > h2, .fitur article, .galeri figure, .tanya details, .baru li, .pasang article');
   if (!diam && 'IntersectionObserver' in window) {
     Array.prototype.forEach.call(document.querySelectorAll('.fitur .ik svg path, .fitur .ik svg circle, .fitur .ik svg rect'), function (e) { e.setAttribute('pathLength', '1'); });
     var io = new IntersectionObserver(function (es) {
