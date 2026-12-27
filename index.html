@@ -233,6 +233,7 @@ section { padding: 88px 0; border-bottom: 1px solid var(--rule); }
 .langkah span b { color: var(--ink); }
 .pasang { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 18px; }
 .pasang article { padding: 24px; border-radius: 20px; background: var(--sunk); }
+.pasang article.lebar { grid-column: 1 / -1; }
 .pasang h3 { font-size: 19px; margin-bottom: 14px; }
 .pasang ol, .pasang ul { padding-left: 20px; display: grid; gap: 8px; color: var(--ink-2); font-size: 16px; }
 .pasang b { color: var(--ink); font-weight: 600; }
@@ -642,7 +643,7 @@ main > section:not(.hero) { background: transparent; }
   <div class="wrap">
     <div class="kepala">
       <h2 id="h-pasang">Kalau pemasangan diblokir</h2>
-      <p>Ambang Island belum ada di Play Store, jadi Android memeriksanya lebih ketat, apalagi versi lengkap yang meminta akses notifikasi. Play Protect tidak perlu dimatikan.</p>
+      <p>Ambang Island belum ada di Play Store, jadi Android memeriksanya lebih ketat, apalagi versi lengkap yang meminta akses notifikasi. Biasanya cukup ketuk Tetap instal. Kalau masih ditolak, Play Protect bisa dijeda sebentar.</p>
     </div>
     <div class="pasang">
       <article id="pasang-play-protect">
@@ -653,9 +654,18 @@ main > section:not(.hero) { background: transparent; }
           <li>Kalau ditawari memindai aplikasi, boleh pilih <b>Pindai</b>, lalu ketuk <b>Instal</b> setelah selesai.</li>
         </ol>
       </article>
+      <article id="pasang-jeda">
+        <h3>Jeda Play Protect sementara</h3>
+        <ol>
+          <li>Buka <b>Play Store</b>, ketuk foto profil, pilih <b>Play Protect</b>.</li>
+          <li>Ketuk ikon <b>roda gigi</b> di kanan atas, matikan <b>Pindai aplikasi dengan Play Protect</b>, lalu pilih <b>Jeda</b>.</li>
+          <li>Pasang Ambang Island dari file APK.</li>
+          <li><b>Nyalakan lagi</b> Play Protect di tempat yang sama setelah terpasang.</li>
+        </ol>
+      </article>
       <article id="pasang-tanpa-tombol">
         <h3>Tidak ada tombol Tetap instal</h3>
-        <p>Di sebagian HP, Android menolak penuh aplikasi dari file yang meminta akses notifikasi. Pilihannya:</p>
+        <p>Di sebagian HP, Android menolak penuh aplikasi dari file yang meminta akses notifikasi. Jeda Play Protect seperti di atas, atau:</p>
         <ul>
           <li><b>Versi Uji</b> untuk mencoba tampilannya, tanpa akses notifikasi.</li>
           <li><b>Versi lengkap lewat komputer (ADB):</b> aktifkan Opsi pengembang (ketuk Nomor bentukan 7 kali), nyalakan Debugging USB, sambungkan kabel, lalu jalankan <code>adb install Ambang-Island.apk</code> dari <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform Tools</a>.</li>
@@ -670,7 +680,7 @@ main > section:not(.hero) { background: transparent; }
           <li>Kembali ke tab Izin di Ambang Island dan nyalakan lagi.</li>
         </ol>
       </article>
-      <article id="pasang-samsung">
+      <article id="pasang-samsung" class="lebar">
         <h3>Samsung: “Aplikasi tidak terpasang”</h3>
         <ul>
           <li><b>Pemblokir Otomatis aktif</b> (One UI 6 ke atas): matikan sementara di Setelan → Keamanan dan privasi → Pemblokir Otomatis, pasang, lalu nyalakan lagi.</li>
